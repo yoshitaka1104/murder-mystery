@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder at Willow Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=IM+Fell+English&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- タイトル -->
+  <section id="s-title" class="screen title">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMaxYMax slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14040b"/><stop offset="1" stop-color="#4a1225"/></linearGradient>
+          <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffbf5c"/></linearGradient>
+          <pattern id="rain" width="40" height="60" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><line x1="10" y1="0" x2="10" y2="22" stroke="#d9c6ff" stroke-opacity=".18" stroke-width="1.4"/><line x1="30" y1="30" x2="30" y2="46" stroke="#d9c6ff" stroke-opacity=".12" stroke-width="1.2"/></pattern>
+          <g id="win"><rect width="26" height="40" rx="13" ry="13" fill="#24070f"/><rect x="2" y="2" width="22" height="36" rx="11" fill="#33101c"/><line x1="13" y1="4" x2="13" y2="38" stroke="#14040b" stroke-width="2"/></g>
+        </defs>
+        <rect width="1200" height="800" fill="url(#sky)"/>
+        <rect class="flash" width="1200" height="800" fill="#cfe9ff"/>
+        <g fill="#2b0a16" opacity=".9">
+          <ellipse cx="300" cy="120" rx="260" ry="60"/><ellipse cx="700" cy="90" rx="320" ry="70"/><ellipse cx="1050" cy="140" rx="240" ry="60"/>
+        </g>
+        <g fill="#3b1020" opacity=".8"><ellipse cx="520" cy="170" rx="220" ry="40"/><ellipse cx="900" cy="200" rx="200" ry="38"/></g>
+        <polyline class="bolt" points="905,120 880,210 915,214 870,330 905,334 860,450" fill="none" stroke="#bfe6ff" stroke-width="7" stroke-linejoin="round"/>
+        <!-- 丘 -->
+        <path d="M0 690 Q300 610 640 640 Q900 600 1200 620 L1200 800 L0 800 Z" fill="#12030a"/>
+        <!-- 屋敷 -->
+        <g>
+          <rect x="640" y="430" width="440" height="230" fill="#1e0610"/>
+          <rect x="640" y="430" width="440" height="14" fill="#2c0b18"/>
+          <path d="M620 436 L860 330 L1100 436 Z" fill="#170409"/>
+          <rect x="600" y="360" width="110" height="300" fill="#22070f"/>
+          <path d="M588 366 L655 270 L722 366 Z" fill="#14040a"/>
+          <rect x="1010" y="380" width="100" height="280" fill="#1b050d"/>
+          <path d="M1000 386 L1060 300 L1120 386 Z" fill="#120308"/>
+          <rect x="760" y="300" width="22" height="60" fill="#1a050c"/><rect x="940" y="310" width="22" height="50" fill="#1a050c"/>
+          <use href="#win" x="642" y="400"/><use href="#win" x="642" y="480"/><use href="#win" x="642" y="560"/>
+          <use href="#win" x="700" y="470"/><use href="#win" x="760" y="470"/><use href="#win" x="890" y="470"/><use href="#win" x="950" y="470"/>
+          <use href="#win" x="700" y="560"/><use href="#win" x="760" y="560"/><use href="#win" x="950" y="560"/>
+          <use href="#win" x="1047" y="420"/><use href="#win" x="1047" y="500"/>
+          <rect x="890" y="560" width="26" height="40" rx="13" fill="url(#lit)"/>
+          <line x1="903" y1="562" x2="903" y2="598" stroke="#a5652b" stroke-width="2"/>
+          <path d="M840 660 L840 590 Q860 566 880 590 L880 660 Z" fill="#0e0206"/>
+          <rect x="826" y="652" width="68" height="10" fill="#2c0b18"/>
+        </g>
+        <!-- 木 -->
+        <g stroke="#0b0105" stroke-linecap="round" fill="none">
+          <path d="M520 700 L515 560 M515 600 L470 540 M515 580 L560 520 M560 520 L590 500 M470 540 L440 530 M515 620 L480 610" stroke-width="10"/>
+          <path d="M1160 690 L1165 560 M1165 600 L1195 540 M1165 590 L1130 545" stroke-width="9"/>
+        </g>
+        <rect width="1200" height="800" fill="url(#rain)"/>
+      </svg>
+    </div>
+    <div class="title-card">
+      <h1>Murder at Willow Hall</h1>
+      <p class="title-ja">ウィロウ館の殺人</p>
+      <p class="lead">嵐の夜、館の主人が亡くなりました。館の人たちに英語で質問して、うそをついている犯人を見つけよう。</p>
+      <ul class="howto">
+        <li><b>カードを並べて質問する</b>単語カードをタップして、英語の質問を作ります。</li>
+        <li><b>答えを正確に読む</b>時刻、場所、だれと一緒だったか。小さな食いちがいが手がかりです。</li>
+        <li><b>犯人と決め手を選ぶ</b>犯人と、そのうそを見破る証言を2つ選びます。</li>
+      </ul>
+      <p class="meta">レベル:標準(CEFR A2)/質問は30回まで/進み具合はこのブラウザに自動で保存されます</p>
+      <div class="btns">
+        <button id="btn-start" class="btn primary" type="button">事件ファイルを読む</button>
+        <button id="btn-resume" class="btn line" type="button" hidden>つづきから</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事件ファイル -->
+  <section id="s-case" class="screen case" hidden>
+    <header class="bar">
+      <h2>Case File</h2>
+      <button id="case-ja" class="btn line small" type="button" aria-pressed="false">日本語訳を見る</button>
+    </header>
+    <div class="case-grid">
+      <article class="paper case-text" id="case-text"></article>
+      <div class="paper map-card">
+        <h3>Willow Hall <span>1階の見取り図</span></h3>
+        <div class="map" id="map"></div>
+        <ul class="map-notes" id="map-notes"></ul>
+      </div>
+    </div>
+    <h3 class="people-title">Who was in the house?<span>館にいた人たち</span></h3>
+    <div class="people" id="people"></div>
+    <div class="case-foot"><button id="btn-go" class="btn primary" type="button">聞き込みを始める</button></div>
+  </section>
+
+  <!-- 聞き込み -->
+  <section id="s-play" class="screen play" hidden>
+    <header class="topbar">
+      <span class="brand">Willow Hall</span>
+      <div class="meter" aria-live="polite">
+        <span class="meter-num"><b id="q-left">30</b> / <span id="q-max">30</span></span>
+        <span class="meter-label">残りの質問</span>
+        <span class="meter-bar"><i id="q-bar"></i></span>
+      </div>
+      <nav class="nav">
+        <button id="nav-case" class="btn line small" type="button">事件ファイル</button>
+        <button id="nav-memo" class="btn line small" type="button">メモ</button>
+        <button id="nav-accuse" class="btn primary small" type="button">犯人を指名する</button>
+      </nav>
+    </header>
+    <div class="play-grid">
+      <nav class="suspects" id="suspects" aria-label="話を聞く人"></nav>
+      <section class="talk paper" aria-label="会話">
+        <div class="talk-head" id="talk-head"></div>
+        <ol class="log" id="log"></ol>
+      </section>
+      <section class="builder" aria-label="質問を作る">
+        <div class="cards" id="cards"></div>
+        <div class="dock">
+          <div class="sentence" id="sentence" aria-live="polite"></div>
+          <p class="feedback" id="feedback" hidden></p>
+          <div class="dock-btns">
+            <button id="b-undo" class="btn line small" type="button">1語けす</button>
+            <button id="b-clear" class="btn line small" type="button">ぜんぶけす</button>
+            <button id="b-hint" class="btn line small" type="button">ヒント</button>
+            <button id="b-ask" class="btn primary ask" type="button">質問する</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- 犯人を指名する -->
+  <section id="s-accuse" class="screen accuse" hidden>
+    <header class="bar">
+      <h2>Who is the killer?</h2>
+      <button id="acc-back" class="btn line small" type="button">聞き込みに戻る</button>
+    </header>
+    <h3 class="step">犯人はだれ?</h3>
+    <div class="acc-people" id="acc-people"></div>
+    <h3 class="step">決め手になる証言を2つ選ぼう</h3>
+    <p class="step-note">犯人のうそと、そのうそを見破る証言を選びます。聞いた証言の中から選べます。</p>
+    <div class="acc-list" id="acc-list"></div>
+    <div class="acc-foot">
+      <p id="acc-status"></p>
+      <button id="acc-submit" class="btn primary" type="button" disabled>これで決定</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="s-result" class="screen result" hidden>
+    <div class="verdict" id="verdict"></div>
+    <div class="result-body">
+      <section class="paper r-sec"><h3>事件の真相</h3><div id="r-truth"></div></section>
+      <section class="paper r-sec"><h3>うそを見破る手がかり</h3><div id="r-clues"></div></section>
+      <section class="paper r-sec"><h3>ひっかけ</h3><div id="r-traps"></div></section>
+      <section class="paper r-sec"><h3>質問のふりかえり</h3><div id="r-mistakes"></div></section>
+      <section class="paper r-sec"><h3>この事件の単語</h3><div class="vocab" id="r-vocab"></div></section>
+    </div>
+    <div class="case-foot"><button id="r-again" class="btn primary" type="button">もう一度あそぶ</button></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box paper" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-btns" id="modal-btns"></div>
+  </div>
+</div>
+
+<script src="js/scenario-willow-a2.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
