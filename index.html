@@ -91,7 +91,7 @@
     </div>
     <h3 class="people-title">Who was in the house?<span id="people-ja" hidden>館にいた人たち</span></h3>
     <div class="people" id="people"></div>
-    <div class="case-foot"><button id="btn-go" class="btn primary go" type="button"><span lang="en">Start the investigation</span></button></div>
+    <div class="case-foot"><button id="btn-go" class="btn primary stack" type="button"><span lang="en">Start the investigation</span></button></div>
   </section>
 
   <!-- 聞き込み -->
@@ -132,19 +132,22 @@
   </section>
 
   <!-- 犯人を指名する -->
-  <section id="s-accuse" class="screen accuse" hidden>
+  <section id="s-accuse" class="screen accuse" lang="en" hidden>
     <header class="bar">
       <h2>Who is the killer?</h2>
-      <button id="acc-back" class="btn line small" type="button">聞き込みに戻る</button>
+      <div class="bar-btns">
+        <button id="acc-ja" class="btn line small" type="button" lang="ja" aria-pressed="false">日本語訳を見る</button>
+        <button id="acc-back" class="btn line small" type="button">Back to the investigation</button>
+      </div>
     </header>
-    <h3 class="step">犯人はだれ?</h3>
+    <h3 class="step">1. Choose the killer.<span class="acc-ja" lang="ja" hidden>犯人はだれ?</span></h3>
     <div class="acc-people" id="acc-people"></div>
-    <h3 class="step">決め手になる証言を2つ選ぼう</h3>
-    <p class="step-note">犯人のうそと、そのうそを見破る証言を選びます。聞いた証言の中から選べます。</p>
+    <h3 class="step">2. Choose two answers.<span class="acc-ja" lang="ja" hidden>決め手になる証言を2つ選ぼう</span></h3>
+    <p class="step-note">Choose the killer's lie and the answer that shows it is a lie. You can choose from the answers you heard.<span class="acc-ja" lang="ja" hidden>犯人のうそと、そのうそを見破る証言を選びます。聞いた証言の中から選べます。証言の日本語訳は、聞き込みで「Japanese」ボタンを押したものだけ出ます。</span></p>
     <div class="acc-list" id="acc-list"></div>
     <div class="acc-foot">
       <p id="acc-status"></p>
-      <button id="acc-submit" class="btn primary" type="button" disabled>これで決定</button>
+      <button id="acc-submit" class="btn primary stack" type="button" disabled><span>Check my answer</span></button>
     </div>
   </section>
 

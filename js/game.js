@@ -56,7 +56,7 @@
     return {
       v: SC.version, screen: "title", started: false, done: false, current: SC.characters[0].id,
       tokens: [], cur: null, left: SC.maxQuestions, asked: {}, log: {}, jaUsed: [], mistakes: [],
-      memo: "", fb: "", fbFix: "", fbOk: false, caseJa: false, accuse: { who: null, picks: [] }, result: null
+      memo: "", fb: "", fbFix: "", fbOk: false, caseJa: false, accJa: false, accuse: { who: null, picks: [] }, result: null
     };
   }
   let S = fresh();
@@ -372,8 +372,8 @@
     buttons.forEach(b => {
       const el = document.createElement("button");
       el.type = "button";
-      el.className = "btn " + (b.cls || "line");
-      el.textContent = b.label;
+      el.className = "btn " + (b.cls || "line") + (b.ja ? " stack" : "");
+      el.innerHTML = '<span>' + esc(b.label) + "</span>" + (b.ja ? '<small lang="ja">' + esc(b.ja) + "</small>" : "");
       el.addEventListener("click", () => { closeModal(); if (b.fn) b.fn(); });
       box.appendChild(el);
     });
@@ -407,23 +407,33 @@
   }
 
   function renderAccuse() {
-    const a = S.accuse;
+    const a = S.accuse, ja = S.accJa;
+    const tb = $("#acc-ja");
+    tb.textContent = ja ? "日本語訳をかくす" : "日本語訳を見る";
+    tb.setAttribute("aria-pressed", String(ja));
+    document.querySelectorAll("#s-accuse .step .acc-ja, #s-accuse .step-note .acc-ja").forEach(el => { el.hidden = !ja; });
+    const jaLine = (cls, text) => ja ? '<small class="' + cls + '" lang="ja">' + esc(text) + "</small>" : "";
     $("#acc-people").innerHTML = SC.characters.map(c =>
       '<button class="pick" type="button" data-id="' + c.id + '" aria-pressed="' + (a.who === c.id) + '">' + portrait(c.look) +
-      "<b>" + esc(c.name) + "</b><small>" + esc(c.roleJa.split("。")[0]) + "</small></button>").join("");
+      "<b>" + esc(c.name) + "</b><small>" + esc(c.roleShort) + "</small>" + jaLine("pja", c.roleJa.split("。")[0]) + "</button>").join("");
     const H = heard();
     const total = Object.keys(H).reduce((n, k) => n + H[k].length, 0);
-    if (!total) $("#acc-list").innerHTML = '<p class="empty">まだ証言を聞いていません。聞き込みに戻って質問してみよう。</p>';
+    // 証言の日本語訳は、聞き込みで「Japanese」を押したもの(和訳の回数に数えたもの)だけ出す
+    const paid = e => S.jaUsed.indexOf(e.key.split(".")[0] + "|" + e.key) >= 0;
+    if (!total) $("#acc-list").innerHTML = '<p class="empty">You haven\'t heard any answers yet. Go back and ask some questions.' +
+      jaLine("acc-ja", "まだ証言を聞いていません。聞き込みに戻って質問してみよう。") + "</p>";
     else $("#acc-list").innerHTML = SC.characters.filter(c => H[c.id]).map(c =>
       '<div class="paper acc-group"><h4>' + esc(c.name) + "</h4>" + H[c.id].map(e => {
         const on = a.picks.indexOf(e.key) >= 0;
         const dim = !on && a.picks.length >= 2;
         return '<label class="stmt' + (dim ? " dim" : "") + '"><input type="checkbox" data-key="' + esc(e.key) + '"' + (on ? " checked" : "") + (dim ? " disabled" : "") +
-          '><span lang="en"><span class="qline">' + esc(e.q) + "</span>" + esc(e.en) + "</span></label>";
+          '><span><span class="qline">' + esc(e.q) + "</span>" + esc(e.en) + (paid(e) ? jaLine("sja", e.ja) : "") + "</span></label>";
       }).join("") + "</div>").join("");
     const need = Math.min(2, total);
     $("#acc-submit").disabled = !(a.who && a.picks.length === need);
-    $("#acc-status").textContent = (a.who ? "犯人:" + CH[a.who].name : "犯人をまだ選んでいません") + "/証言 " + a.picks.length + " / 2";
+    $("#acc-submit").innerHTML = "<span>Check my answer</span>" + jaLine("", "これで決定");
+    $("#acc-status").innerHTML = esc((a.who ? "Killer: " + CH[a.who].name : "Killer: not chosen yet") + " · Answers: " + a.picks.length + " / 2") +
+      jaLine("", (a.who ? "犯人:" + CH[a.who].name : "犯人をまだ選んでいません") + "/証言 " + a.picks.length + " / 2");
   }
 
   function heardKeys() {
@@ -562,6 +572,7 @@
   });
 
   $("#acc-back").addEventListener("click", () => show("play"));
+  $("#acc-ja").addEventListener("click", () => { S.accJa = !S.accJa; renderAccuse(); save(); });
   $("#acc-people").addEventListener("click", ev => {
     const b = ev.target.closest(".pick");
     if (!b) return;
@@ -581,8 +592,11 @@
   });
   $("#acc-submit").addEventListener("click", () => {
     const a = S.accuse;
-    modal("これで決定しますか?", "<p>犯人:<b>" + esc(CH[a.who].name) + "</b></p><p>決定すると答え合わせになり、聞き込みには戻れません。</p>",
-      [{ label: "もう少し考える" }, { label: "決定する", cls: "primary", fn: finish }]);
+    const ja = S.accJa;
+    modal("Are you sure?",
+      "<p>Killer: <b>" + esc(CH[a.who].name) + "</b></p><p>Next, you will see if you are right. You can't go back and ask more questions.</p>" +
+      (ja ? '<p class="ja" lang="ja">決定すると答え合わせになり、聞き込みには戻れません。</p>' : ""),
+      [{ label: "Not yet", ja: ja ? "もう少し考える" : "" }, { label: "Yes, check it", ja: ja ? "決定する" : "", cls: "primary", fn: finish }], "en");
   });
   $("#r-again").addEventListener("click", () => {
     S = fresh();
