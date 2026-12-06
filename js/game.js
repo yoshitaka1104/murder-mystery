@@ -215,7 +215,7 @@
       '<div lang="en"><b>' + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.about) + "</small>" +
       (ja ? '<small class="pja" lang="ja">' + esc(c.roleJa) + "</small>" : "") + "</div></div>";
     $("#people").innerHTML = card(SC.victim, true) + SC.characters.map(c => card(c, false)).join("");
-    $("#btn-go").textContent = S.started ? "聞き込みに戻る" : "聞き込みを始める";
+    $("#btn-go").textContent = S.started ? "Back to the investigation" : "Start the investigation";
   }
 
   /* ---------- 聞き込み ---------- */
