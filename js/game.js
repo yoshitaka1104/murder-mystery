@@ -458,14 +458,31 @@
     const title = R.correct ? "正解! 犯人は " + culprit.name : "ざんねん… " + accused.name + " は犯人ではありません";
     const rankText = { S: "名探偵!", A: "すばらしい推理", B: "いい推理", C: "もう一度挑戦しよう" }[R.rank];
     const evLabel = { pair: "うそを見破る組み合わせ", motive: "動機を示す組み合わせ", partial: "手がかりの証言", none: "決め手になっていない" }[R.correct ? R.evKind : "none"];
-    $("#verdict").innerHTML = portrait(culprit.look) +
-      "<div><h2>" + esc(title) + '</h2><p class="sub">' + esc(sol.summary) + '</p><div class="score"><b>' + R.total + '</b><span>点</span><span class="rank">' + R.rank + " " + esc(rankText) + "</span></div></div>" +
+    // はずれたときは、真犯人の顔も真相の要約も出さない
+    const sub = R.correct ? sol.summary : "真犯人はほかにいます。答えはかくしてあるので、もう一度、聞き込みからやり直してみよう。";
+    $("#verdict").innerHTML = portrait((R.correct ? culprit : accused).look) +
+      "<div><h2>" + esc(title) + '</h2><p class="sub">' + esc(sub) + '</p><div class="score"><b>' + R.total + '</b><span>点</span><span class="rank">' + R.rank + " " + esc(rankText) + "</span></div></div>" +
       '<ul class="break">' +
       "<li><span>犯人の指名</span><b>" + (R.correct ? "+" + R.culpritPts : "0") + "</b></li>" +
       "<li><span>決め手の証言(" + esc(evLabel) + ")</span><b>+" + R.evPts + "</b></li>" +
       "<li><span>見つけた食いちがい(" + R.found.filter(Boolean).length + " / " + R.found.length + ")</span><b>+" + R.cluePts + "</b></li>" +
       "<li><span>和訳を使った回数(" + S.jaUsed.length + "回)</span><b>−" + R.penalty + "</b></li></ul>";
 
+    // はずれたときは、もう一度楽しめるように、真相・手がかり・ひっかけ・単語(動機がわかる言葉がある)を出さない
+    document.querySelectorAll("#s-result [data-spoiler]").forEach(el => { el.hidden = !R.correct; });
+    ["#r-truth", "#r-clues", "#r-traps", "#r-vocab"].forEach(s => { $(s).innerHTML = ""; });
+    if (R.correct) renderSolution(R);
+
+    const asked = Object.keys(S.asked).length;
+    const M = S.mistakes;
+    $("#r-mistakes").innerHTML = "<p>質問した数:" + asked + "回/通じなかった質問:" + M.length + "回</p>" +
+      (M.length ? M.map(m => '<div class="mist"><div class="bad" lang="en">' + esc(m.q) + "</div>" + (m.fix ? '<div class="good" lang="en">→ ' + esc(m.fix) + "</div>" : "") + '<div class="ja">' + esc(m.hint) + "</div></div>").join("")
+        : "<p>通じなかった質問はありませんでした。すばらしい!</p>");
+  }
+
+  /* 犯人を当てたときだけ出す答え(真相・手がかり・ひっかけ・単語) */
+  function renderSolution(R) {
+    const sol = SC.solution;
     $("#r-truth").innerHTML = "<p><b>" + esc(sol.summary) + "</b></p><p>" + esc(sol.motive) + "</p><p>" + esc(sol.how) + '</p><ol class="timeline">' +
       sol.timeline.map(t => "<li><b>" + esc(t[0]) + "</b><span>" + esc(t[1]) + "</span></li>").join("") + "</ol>";
 
@@ -483,12 +500,6 @@
       '<div class="clue"><h4>' + esc(c.title) + (R.found[i] ? '<span class="tag found">見つけた</span>' : '<span class="tag no">見つけていない</span>') + "</h4><p>" + esc(c.text) + '</p><ul class="says">' + c.lie.map(k => say(k, true)).join("") + c.proof.map(k => say(k, false)).join("") + "</ul></div>").join("") + "</div>";
     $("#r-traps").innerHTML = '<div class="stack-list">' + sol.traps.map(t =>
       '<div class="clue"><h4>' + esc(t.who) + "</h4><p>" + esc(t.text) + '</p><ul class="says">' + t.keys.map(k => say(k, false)).join("") + "</ul></div>").join("") + "</div>";
-
-    const asked = Object.keys(S.asked).length;
-    const M = S.mistakes;
-    $("#r-mistakes").innerHTML = "<p>質問した数:" + asked + "回/通じなかった質問:" + M.length + "回</p>" +
-      (M.length ? M.map(m => '<div class="mist"><div class="bad" lang="en">' + esc(m.q) + "</div>" + (m.fix ? '<div class="good" lang="en">→ ' + esc(m.fix) + "</div>" : "") + '<div class="ja">' + esc(m.hint) + "</div></div>").join("")
-        : "<p>通じなかった質問はありませんでした。すばらしい!</p>");
     $("#r-vocab").innerHTML = sol.vocab.map(v => '<div><b lang="en">' + esc(v[0]) + "</b><span>" + esc(v[1]) + "</span></div>").join("");
   }
 
