@@ -231,19 +231,19 @@
     $("#q-left").textContent = S.left;
     $("#q-max").textContent = SC.maxQuestions;
     $("#q-bar").style.width = (S.left / SC.maxQuestions * 100) + "%";
-    document.querySelector(".meter-label").textContent = "残りの質問(和訳 " + S.jaUsed.length + "回)";
+    document.querySelector(".meter-label").innerHTML = "questions left<small>Japanese used: " + S.jaUsed.length + "</small>";
   }
 
   function renderSuspects() {
     $("#suspects").innerHTML = SC.characters.map(c =>
       '<button class="sus" type="button" data-id="' + c.id + '" aria-pressed="' + (c.id === S.current) + '">' + portrait(c.look) +
-      "<span><b>" + esc(c.short) + "</b><small>" + esc(c.roleJa.split("。")[0]) + "</small><small>質問 " + askedCount(c.id) + "回</small></span></button>"
+      "<span><b>" + esc(c.short) + "</b><small>" + esc(c.roleShort) + "</small><small>Asked: " + askedCount(c.id) + "</small></span></button>"
     ).join("");
   }
 
   function renderTalk() {
     const c = CH[S.current];
-    $("#talk-head").innerHTML = portrait(c.look) + "<div><b>" + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.roleJa) + "</small></div>";
+    $("#talk-head").innerHTML = portrait(c.look) + "<div><b>" + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.about) + "</small></div>";
     const log = S.log[c.id] || [];
     const el = $("#log");
     el.innerHTML = log.map(entryHTML).join("");
@@ -253,13 +253,13 @@
   function entryHTML(e, i) {
     let h = e.q ? '<li class="q">' + esc(e.q) + "</li>" : "";
     const tools = '<div class="tools">' +
-      (canSpeak ? '<button class="tool" type="button" data-act="speak" data-i="' + i + '">' + ICON_SPEAK + "音声</button>" : "") +
-      '<button class="tool" type="button" data-act="ja" data-i="' + i + '" aria-pressed="' + !!e.showJa + '">和訳</button></div>';
+      (canSpeak ? '<button class="tool" type="button" data-act="speak" data-i="' + i + '">' + ICON_SPEAK + "Listen</button>" : "") +
+      '<button class="tool" type="button" data-act="ja" data-i="' + i + '" aria-pressed="' + !!e.showJa + '">Japanese</button></div>';
     h += '<li class="a' + (e.kind === "err" ? " err" : e.kind === "valid" ? " valid" : "") + '"><div class="en" lang="en">' + esc(e.en) + "</div>" +
-      (e.showJa ? '<p class="ja">' + esc(e.ja) + "</p>" : "") +
-      (e.repeat ? '<div class="note">同じ答えになる質問なので、回数は減りません。</div>' : "") +
-      (e.kind === "err" ? '<div class="note">通じなかった質問は回数に数えません。下のヒントを見て直そう。</div>' : "") +
-      (e.kind === "valid" ? '<div class="note">英語は正しいです! 回数には数えません。下の案内を見てね。</div>' : "") +
+      (e.showJa ? '<p class="ja" lang="ja">' + esc(e.ja) + "</p>" : "") +
+      (e.repeat ? '<div class="note">You asked this before. It doesn\'t count.</div>' : "") +
+      (e.kind === "err" ? '<div class="note">This doesn\'t count. Read the hint below and try again.</div>' : "") +
+      (e.kind === "valid" ? '<div class="note">Good English! This doesn\'t count. Read the tip below.</div>' : "") +
       tools + "</li>";
     return h;
   }
@@ -280,10 +280,10 @@
   function renderSentence() {
     const t = S.tokens;
     const el = $("#sentence");
-    if (!t.length) el.innerHTML = '<span class="ph">カードをタップして質問を作ろう(例:Where were you at 8:30?)</span>';
+    if (!t.length) el.innerHTML = '<span class="ph">Tap the cards to make a question. (e.g. Where were you at 8:30?)</span>';
     else {
-      const parts = t.map((x, i) => '<button class="chip ' + (x.k === "w" ? "" : x.k) + '" type="button" lang="en" data-i="' + i + '" aria-label="' + esc(x.text) + ' をけす">' + esc(i === 0 ? cap(x.text) : x.text) + "</button>");
-      if (S.cur !== null) parts.splice(S.cur, 0, '<span class="caret" title="次のカードはここに入ります"></span>');
+      const parts = t.map((x, i) => '<button class="chip ' + (x.k === "w" ? "" : x.k) + '" type="button" lang="en" data-i="' + i + '" aria-label="Remove ' + esc(x.text) + '">' + esc(i === 0 ? cap(x.text) : x.text) + "</button>");
+      if (S.cur !== null) parts.splice(S.cur, 0, '<span class="caret" title="The next card goes here"></span>');
       el.innerHTML = parts.join("") + '<span class="qmark">?</span>';
     }
     const off = S.left <= 0;
@@ -292,7 +292,7 @@
     $("#b-clear").disabled = !t.length;
     const fb = $("#feedback");
     fb.classList.toggle("ok", !off && !!S.fbOk);
-    if (off) { fb.hidden = false; fb.textContent = "質問を使い切りました。「犯人を指名する」へ進もう。"; }
+    if (off) { fb.hidden = false; fb.textContent = "No questions left. Tap “Choose the killer”."; }
     else if (S.fb) {
       fb.hidden = false;
       fb.innerHTML = esc(S.fb) + (S.fbFix ? '<b class="fix" lang="en">→ ' + esc(S.fbFix) + "</b>" : "");
@@ -363,7 +363,8 @@
   }
 
   /* ---------- モーダル ---------- */
-  function modal(title, body, buttons) {
+  function modal(title, body, buttons, lang) {
+    $(".modal-box").lang = lang || "ja";
     $("#modal-title").textContent = title;
     $("#modal-body").innerHTML = body;
     const box = $("#modal-btns");
@@ -383,12 +384,12 @@
   function closeModal() { $("#modal").hidden = true; }
 
   function openHints() {
-    const list = SC.hints.map(h => "<li>" + esc(h.ja) + ' <code lang="en">' + esc(h.start) + "</code></li>").join("");
-    modal("質問のヒント", '<p class="hint-lead">こんな質問ができます。時刻・人・場所・もののカードと組み合わせよう。</p><ul class="hint-list">' + list + "</ul>", [{ label: "とじる", cls: "primary" }]);
+    const list = SC.hints.map(h => '<li><span lang="ja">' + esc(h.ja) + '</span> <code lang="en">' + esc(h.start) + "</code></li>").join("");
+    modal("Hints", '<p class="hint-lead">You can ask these questions. Use them with the Time, People, Places and Things cards.</p><ul class="hint-list">' + list + "</ul>", [{ label: "Close", cls: "primary" }], "en");
   }
 
   function openMemo() {
-    modal("メモ", '<textarea id="memo" aria-label="メモ" placeholder="気づいたことを自由に書こう。例:Tom 8:30 study / Emma 9:00 music room"></textarea>', [{ label: "とじる", cls: "primary" }]);
+    modal("Memo", '<textarea id="memo" aria-label="Memo" placeholder="Write your notes here. e.g. Tom 8:30 study / Emma 9:00 music room"></textarea>', [{ label: "Close", cls: "primary" }], "en");
     const ta = $("#memo");
     ta.value = S.memo;
     ta.addEventListener("input", () => { S.memo = ta.value; save(); });

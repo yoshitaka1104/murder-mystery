@@ -40,12 +40,12 @@ window.SCENARIO = {
       { id: "money", text: "the money", ja: "お金" }
     ]
   },
-  slotNames: { time: "時刻", person: "人", room: "場所", item: "もの" },
+  slotNames: { time: "Time", person: "People", room: "Places", item: "Things" },
 
   words: [
-    { group: "たずねる言葉", list: ["where", "what", "who", "when"] },
-    { group: "動詞など", list: ["did", "do", "were", "was", "are", "is", "doing", "hear", "see", "saw", "go", "went", "think", "know"] },
-    { group: "そのほか", list: ["you", "with", "anything", "to", "at", "in", "of", "about"] }
+    { group: "Question words", list: ["where", "what", "who", "when"] },
+    { group: "Verbs", list: ["did", "do", "were", "was", "are", "is", "doing", "hear", "see", "saw", "go", "went", "think", "know"] },
+    { group: "Other words", list: ["you", "with", "anything", "to", "at", "in", "of", "about"] }
   ],
 
   /* 使える質問の形。{time} などは話題カードが入る場所。
@@ -169,31 +169,31 @@ window.SCENARIO = {
   characters: [
     {
       id: "emma", name: "Emma Willow", short: "Emma", age: 26,
-      role: "Mr. Willow's daughter", about: "She plays the piano well.", roleJa: "ウィロウ氏の娘。ピアノが得意",
+      role: "Mr. Willow's daughter", roleShort: "Daughter", about: "She plays the piano well.", roleJa: "ウィロウ氏の娘。ピアノが得意",
       look: { bg: "#bfe3f2", skin: "#f3cfb3", hair: "#6b3f22", hairStyle: "long", coat: "#1f6f78", shirt: "#1f6f78", extra: "pearls" },
       greet: ["Hello, detective. Please find the person who killed my father.", "こんばんは、探偵さん。父を殺した人を見つけてください。"]
     },
     {
       id: "tom", name: "Tom Willow", short: "Tom", age: 22,
-      role: "Mr. Willow's nephew", about: "He lives in this house.", roleJa: "ウィロウ氏のおい。館に住んでいる",
+      role: "Mr. Willow's nephew", roleShort: "Nephew", about: "He lives in this house.", roleJa: "ウィロウ氏のおい。館に住んでいる",
       look: { bg: "#f6dc8c", skin: "#f1c6a2", hair: "#e3b04b", hairStyle: "messy", coat: "#8a5a2b", shirt: "#fdfbf6", extra: "open" },
       greet: ["What? You want to talk to me? I didn't do anything!", "なに? ぼくと話したいの? ぼくは何もしてないよ!"]
     },
     {
       id: "lane", name: "Dr. Sarah Lane", short: "Dr. Lane", age: 52,
-      role: "Mr. Willow's doctor and old friend", about: "She came for dinner tonight.", roleJa: "ウィロウ氏の主治医で古い友人。夕食に招かれていた",
+      role: "Mr. Willow's doctor and old friend", roleShort: "Doctor", about: "She came for dinner tonight.", roleJa: "ウィロウ氏の主治医で古い友人。夕食に招かれていた",
       look: { bg: "#d7ead2", skin: "#eec3a3", hair: "#a9a9b3", hairStyle: "bob", coat: "#2f4b3a", shirt: "#f4efe8", extra: "glasses stetho" },
       greet: ["Good evening, detective. I'm Dr. Sarah Lane. I'll help you. Ask me anything.", "こんばんは、探偵さん。サラ・レーンです。お手伝いします。何でも聞いてください。"]
     },
     {
       id: "ben", name: "Ben Carter", short: "Ben", age: 61,
-      role: "The butler", about: "He has worked here for 20 years.", roleJa: "執事。20年この館で働いている",
+      role: "The butler", roleShort: "Butler", about: "He has worked here for 20 years.", roleJa: "執事。20年この館で働いている",
       look: { bg: "#e5dcef", skin: "#e9b996", hair: "#8c8c8c", hairStyle: "side", coat: "#1d1a22", shirt: "#ffffff", extra: "bowtie" },
       greet: ["Good evening, detective. I'm Ben, the butler. I found Mr. Willow at 10:00.", "こんばんは、探偵様。執事のベンでございます。10時にウィロウ様を見つけたのは私です。"]
     },
     {
       id: "lucy", name: "Lucy Hill", short: "Lucy", age: 45,
-      role: "The cook", about: "She cooks all the meals in the house.", roleJa: "料理人。館の食事を全部作っている",
+      role: "The cook", roleShort: "Cook", about: "She cooks all the meals in the house.", roleJa: "料理人。館の食事を全部作っている",
       look: { bg: "#f7cfc6", skin: "#f3cdb0", hair: "#c4472c", hairStyle: "cap", coat: "#ffffff", shirt: "#ffffff", extra: "apron" },
       greet: ["Oh, detective! This is terrible. Please ask me anything.", "まあ、探偵さん! なんてひどいこと。何でも聞いてください。"]
     }

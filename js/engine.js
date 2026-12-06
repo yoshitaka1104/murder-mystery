@@ -6,10 +6,10 @@
   var MSG = {
     order: "使う単語は合っています! 並べる順番を見直そう。",
     missing: "あと1語たりないみたい。",
-    missingSlot: "話題カード(時刻・人・場所・もの)を1枚入れよう。",
+    missingSlot: "話題カード(Time・People・Places・Things)を1枚入れよう。",
     extra: "よけいな単語が1つ入っているみたい。",
-    manySlots: "話題カード(時刻・人・場所・もの)の数や組み合わせを見直そう。",
-    generic: "その質問はこの館では使えないみたい。「ヒント」で質問の形を見てみよう。",
+    manySlots: "話題カード(Time・People・Places・Things)の数や組み合わせを見直そう。",
+    generic: "その質問はこの館では使えないみたい。「Hints」で質問の形を見てみよう。",
     redirect: "英語は正しいです! この館では、こう聞くと答えてもらえます。",
     partial: function (name) { return "英語は正しいです! 「" + name + "」のカードを足すと答えてもらえます。"; }
   };

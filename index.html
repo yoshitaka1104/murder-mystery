@@ -95,36 +95,36 @@
   </section>
 
   <!-- 聞き込み -->
-  <section id="s-play" class="screen play" hidden>
+  <section id="s-play" class="screen play" lang="en" hidden>
     <header class="topbar">
       <span class="brand">Willow Hall</span>
       <div class="meter" aria-live="polite">
         <span class="meter-num"><b id="q-left">30</b> / <span id="q-max">30</span></span>
-        <span class="meter-label">残りの質問</span>
+        <span class="meter-label">questions left</span>
         <span class="meter-bar"><i id="q-bar"></i></span>
       </div>
       <nav class="nav">
-        <button id="nav-case" class="btn line small" type="button">事件ファイル</button>
-        <button id="nav-memo" class="btn line small" type="button">メモ</button>
-        <button id="nav-accuse" class="btn primary small" type="button">犯人を指名する</button>
+        <button id="nav-case" class="btn line small" type="button">Case File</button>
+        <button id="nav-memo" class="btn line small" type="button">Memo</button>
+        <button id="nav-accuse" class="btn primary small" type="button">Choose the killer</button>
       </nav>
     </header>
     <div class="play-grid">
-      <nav class="suspects" id="suspects" aria-label="話を聞く人"></nav>
-      <section class="talk paper" aria-label="会話">
+      <nav class="suspects" id="suspects" aria-label="People to talk to"></nav>
+      <section class="talk paper" aria-label="Conversation">
         <div class="talk-head" id="talk-head"></div>
         <ol class="log" id="log"></ol>
       </section>
-      <section class="builder" aria-label="質問を作る">
+      <section class="builder" aria-label="Make a question">
         <div class="cards" id="cards"></div>
         <div class="dock">
           <div class="sentence" id="sentence" aria-live="polite"></div>
-          <p class="feedback" id="feedback" hidden></p>
+          <p class="feedback" id="feedback" lang="ja" hidden></p>
           <div class="dock-btns">
-            <button id="b-undo" class="btn line small" type="button">1語けす</button>
-            <button id="b-clear" class="btn line small" type="button">ぜんぶけす</button>
-            <button id="b-hint" class="btn line small" type="button">ヒント</button>
-            <button id="b-ask" class="btn primary ask" type="button">質問する</button>
+            <button id="b-undo" class="btn line small" type="button">Delete</button>
+            <button id="b-clear" class="btn line small" type="button">Clear all</button>
+            <button id="b-hint" class="btn line small" type="button">Hints</button>
+            <button id="b-ask" class="btn primary ask" type="button">Ask</button>
           </div>
         </div>
       </section>

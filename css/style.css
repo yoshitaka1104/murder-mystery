@@ -117,7 +117,8 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 var(--f-title)}
 .meter{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
 .meter-num{font-size:15px;white-space:nowrap}
 .meter-num b{font-size:24px;color:var(--ice)}
-.meter-label{font-size:13px;color:var(--on2);white-space:nowrap}
+.meter-label{font-size:13px;line-height:1.25;color:var(--on2);white-space:nowrap}
+.meter-label small{display:block;font-size:12px;opacity:.85}
 .meter-bar{flex:1;max-width:240px;height:8px;border-radius:8px;background:var(--wine3);overflow:hidden}
 .meter-bar i{display:block;height:100%;background:var(--ice);transition:width .3s}
 .nav{display:flex;gap:8px;flex-wrap:wrap}
@@ -299,6 +300,8 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 var(--f-title)}
   .dock{padding:10px}
   .builder{overflow:visible}
   .topbar{gap:10px}
+  .nav{gap:6px}
+  .nav .btn.small{padding:6px 10px}
   .brand{display:none}
   .verdict{grid-template-columns:minmax(0,1fr)}
   .verdict svg{width:88px;height:88px}
