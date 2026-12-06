@@ -93,6 +93,108 @@
   }
 
   /* ---------- 事件ファイル ---------- */
+  /* 館の見取り図(1階)。左の列:音楽室・書斎・図書室/まん中:廊下/右の列:台所・食堂・居間 */
+  function floorPlan(L) {
+    const t = (x, y, s, cls) => '<text x="' + x + '" y="' + y + '" class="' + cls + '">' + esc(s) + "</text>";
+    // 廊下側の壁のドア(左の部屋へ開く/右の部屋へ開く)
+    const doorW = a => '<path class="leaf" d="M166 ' + a + 'H136"/><path class="swing" d="M136 ' + a + "A30 30 0 0 0 166 " + (a + 30) + '"/>';
+    const doorE = a => '<path class="leaf" d="M258 ' + a + 'H288"/><path class="swing" d="M288 ' + a + "A30 30 0 0 1 258 " + (a + 30) + '"/>';
+    // 外の壁の窓(縦の壁 / 横の壁)
+    const winV = (x, y) => '<rect class="win" x="' + (x - 3.5) + '" y="' + y + '" width="7" height="30"/><path class="win-l" d="M' + x + " " + y + "v30" + '"/>';
+    const winH = (x, y) => '<rect class="win" x="' + x + '" y="' + (y - 3.5) + '" width="30" height="7"/><path class="win-l" d="M' + x + " " + y + "h30" + '"/>';
+    let steps = "";
+    for (let y = 22; y <= 94; y += 8) steps += "M166 " + y + "H258";
+    let books = "";
+    for (let y = 308; y <= 420; y += 10) books += "M18 " + y + "h12";
+    for (let x = 44; x <= 116; x += 9) books += "M" + x + " 298v12";
+    return '<svg class="plan" viewBox="0 0 424 476" role="img" aria-label="Willow Hall floor plan">' +
+      "<defs>" +
+      '<pattern id="pl-tile" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#fbf6ef"/><path d="M0 0h7v7H0zM7 7h7v7H7z" fill="#efe5da"/></pattern>' +
+      '<pattern id="pl-wood" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#fffaf3"/><path d="M0 11.5h40M28 0v12" stroke="#f1e6da" stroke-width="1"/></pattern>' +
+      '<pattern id="pl-wood2" width="40" height="12" patternUnits="userSpaceOnUse"><rect width="40" height="12" fill="#fde6ec"/><path d="M0 11.5h40M28 0v12" stroke="#f8d3dd" stroke-width="1"/></pattern>' +
+      '<radialGradient id="pl-glow"><stop offset="0" stop-color="#ffd25e" stop-opacity=".85"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient>' +
+      "</defs>" +
+      // 床
+      '<rect x="14" y="14" width="152" height="140" fill="url(#pl-wood)"/>' +
+      '<rect x="14" y="154" width="152" height="140" fill="url(#pl-wood2)"/>' +
+      '<rect x="14" y="294" width="152" height="140" fill="url(#pl-wood)"/>' +
+      '<rect x="258" y="14" width="152" height="140" fill="url(#pl-tile)"/>' +
+      '<rect x="258" y="154" width="152" height="140" fill="url(#pl-wood)"/>' +
+      '<rect x="258" y="294" width="152" height="140" fill="url(#pl-wood)"/>' +
+      '<rect x="166" y="14" width="92" height="420" fill="#ece0d3"/>' +
+      // 階段(2階の寝室へ)
+      '<rect x="166" y="14" width="92" height="86" fill="#e0d0c1"/>' +
+      '<path class="step" d="' + steps + '"/>' +
+      '<path class="up" d="M212 92V30M204 38l8-10 8 10"/><circle cx="212" cy="92" r="3" class="dot"/>' +
+      // 廊下のじゅうたん
+      '<rect class="rug" x="190" y="170" width="44" height="236" rx="4"/>' +
+      // 家具
+      '<g class="f">' +
+      // 音楽室:グランドピアノといす
+      '<path d="M26 72V32c0-6 4-10 10-10c16 0 22 10 32 17c13 9 26 10 26 24v9z"/>' +
+      '<rect x="26" y="66" width="68" height="8" fill="#fff"/>' +
+      '<rect x="44" y="80" width="30" height="9" rx="2"/>' +
+      // 書斎:机・紅茶・いす(事件現場)・本だな
+      '<rect x="24" y="166" width="72" height="26" rx="2"/>' +
+      '<rect x="128" y="160" width="34" height="12"/>' +
+      "</g>" +
+      '<circle cx="84" cy="179" r="8" fill="#fff" stroke="#ad998c" stroke-width="1.4"/><circle cx="84" cy="179" r="4" fill="#c98a5a"/>' +
+      '<rect x="46" y="197" width="26" height="22" rx="6" class="chair-x"/>' +
+      '<path class="x" d="M52 202l14 12M66 202l-14 12"/>' +
+      '<g class="f">' +
+      // 図書室:本だな・ひじかけいす(本)・ランプ
+      '<rect x="16" y="300" width="16" height="128"/><rect x="40" y="296" width="80" height="16"/>' +
+      "</g>" +
+      '<path class="book-l" d="' + books + '"/>' +
+      '<circle cx="104" cy="392" r="24" fill="url(#pl-glow)"/>' +
+      '<g class="f">' +
+      '<rect x="58" y="376" width="34" height="30" rx="7"/><rect x="58" y="400" width="34" height="8" rx="3"/>' +
+      "</g>" +
+      '<rect x="66" y="382" width="16" height="11" rx="1.5" fill="#7a2a44"/>' +
+      '<circle cx="104" cy="392" r="5" fill="#ffd25e" stroke="#ad8a3a" stroke-width="1.2"/>' +
+      '<g class="f">' +
+      // 台所:調理台・コンロ
+      '<rect x="262" y="18" width="94" height="22"/>' +
+      '<rect x="294" y="18" width="32" height="22" fill="#e3d6c9"/>' +
+      "</g>" +
+      '<g fill="none" stroke="#8f7b6f" stroke-width="1.3"><circle cx="302" cy="25" r="3.4"/><circle cx="318" cy="25" r="3.4"/><circle cx="302" cy="34" r="3.4"/><circle cx="318" cy="34" r="3.4"/></g>' +
+      // 地下室へおりる階段
+      '<rect x="364" y="18" width="42" height="52" fill="#d7c7b8" stroke="#8f7b6f" stroke-width="1.4"/>' +
+      '<path class="step" d="M364 28h42M364 38h42M364 48h42M364 58h42"/>' +
+      '<path class="up" d="M385 24v38M378 55l7 9 7-9"/>' +
+      '<g class="f">' +
+      // 食堂:長いテーブルといす
+      '<rect x="302" y="232" width="80" height="30" rx="4"/>' +
+      '<rect x="310" y="221" width="13" height="8" rx="2"/><rect x="335" y="221" width="13" height="8" rx="2"/><rect x="360" y="221" width="13" height="8" rx="2"/>' +
+      '<rect x="310" y="265" width="13" height="8" rx="2"/><rect x="335" y="265" width="13" height="8" rx="2"/><rect x="360" y="265" width="13" height="8" rx="2"/>' +
+      '<rect x="290" y="241" width="8" height="13" rx="2"/><rect x="386" y="241" width="8" height="13" rx="2"/>' +
+      // 居間:だんろ・じゅうたん・ソファ
+      '<rect x="396" y="344" width="12" height="46"/>' +
+      "</g>" +
+      '<rect class="rug" x="350" y="342" width="40" height="52" rx="4"/>' +
+      '<path d="M398 354h6v26h-6" fill="#e9a04a" opacity=".75"/>' +
+      '<g class="f">' +
+      '<rect x="310" y="336" width="32" height="64" rx="7"/><path d="M321 342v52M321 368h21"/>' +
+      '<rect x="352" y="404" width="28" height="22" rx="6"/><path d="M352 411h28"/>' +
+      "</g>" +
+      // 壁
+      '<path class="wall-o" d="M14 14H410V434H232M192 434H14V14"/>' +
+      '<path class="wall" d="M166 14V118M166 148V200M166 230V300M166 330V434M258 14V118M258 148V258M258 288V398M258 428V434M14 154H166M258 154H410M14 294H166M258 294H410"/>' +
+      // 窓
+      winV(14, 92) + winV(14, 232) + winH(96, 14) + winH(40, 434) + winH(100, 434) +
+      winV(410, 92) + winV(410, 196) + winV(410, 300) + winH(330, 434) +
+      // ドア
+      doorW(118) + doorW(200) + doorW(300) + doorE(118) + doorE(258) + doorE(398) +
+      '<path class="leaf" d="M192 434V414M232 434V414"/><path class="swing" d="M192 414A20 20 0 0 1 212 434M232 414A20 20 0 0 0 212 434"/>' +
+      '<rect x="186" y="440" width="52" height="7" rx="2" fill="#cdbcad"/>' +
+      // 文字
+      t(90, 112, L.music, "rm") + t(96, 250, L.study, "rm") + t(96, 268, L.crime, "sm crime") + t(98, 350, L.library, "rm") +
+      t(330, 112, L.kitchen, "rm") + t(404, 88, L.cellar, "sm end") + t(334, 204, L.dining, "rm") + t(334, 322, L.living, "rm") +
+      t(212, 124, L.stairs, "sm") + t(212, 142, L.bedrooms[0], "xs") + t(212, 158, L.bedrooms[1], "xs") +
+      t(212, 292, L.hall, "rm hall") + t(212, 468, L.door, "sm") +
+      "</svg>";
+  }
+
   function renderCase() {
     const cf = SC.caseFile, ja = S.caseJa;
     let h = cf.en.map((p, i) => "<p>" + esc(p) + "</p>" + (ja ? '<p class="ja">' + esc(cf.ja[i]) + "</p>" : "")).join("");
@@ -103,10 +205,15 @@
     tb.textContent = ja ? "日本語訳をかくす" : "日本語訳を見る";
     tb.setAttribute("aria-pressed", String(ja));
     const m = SC.map;
-    const room = r => '<div class="room' + (r[0] === "study" ? " crime" : "") + '"><b>' + esc(r[1]) + "</b><span>" + esc(r[2]) + (r[0] === "study" ? "(事件現場)" : "") + "</span></div>";
-    $("#map").innerHTML = m.north.map(room).join("") + '<div class="hall">' + esc(m.hall[0]) + " " + esc(m.hall[1]) + "</div>" + m.south.map(room).join("");
-    $("#map-notes").innerHTML = m.notes.map(n => "<li>" + esc(n) + "</li>").join("");
-    const card = (c, victim) => '<div class="paper person' + (victim ? " victim" : "") + '">' + portrait(c.look) + "<div><b>" + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.roleJa) + "</small></div></div>";
+    $("#map-title").textContent = m.title;
+    $("#map").innerHTML = floorPlan(m.labels);
+    const mw = $("#map-words");
+    mw.innerHTML = m.words.map(w => '<li><b lang="en">' + esc(w[0]) + "</b>" + esc(w[1]) + "</li>").join("");
+    mw.hidden = !ja;
+    $("#people-ja").hidden = !ja;
+    const card = (c, victim) => '<div class="paper person' + (victim ? " victim" : "") + '">' + portrait(c.look) +
+      '<div lang="en"><b>' + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.about) + "</small>" +
+      (ja ? '<small class="pja" lang="ja">' + esc(c.roleJa) + "</small>" : "") + "</div></div>";
     $("#people").innerHTML = card(SC.victim, true) + SC.characters.map(c => card(c, false)).join("");
     $("#btn-go").textContent = S.started ? "聞き込みに戻る" : "聞き込みを始める";
   }

@@ -163,37 +163,37 @@ window.SCENARIO = {
 
   /* ---------- 登場人物 ---------- */
   victim: {
-    id: "george", name: "Mr. George Willow", role: "The owner of Willow Hall", roleJa: "館の主人(亡くなった人)", age: 68,
+    id: "george", name: "Mr. George Willow", role: "The owner of Willow Hall", about: "He died in his study tonight.", roleJa: "館の主人(亡くなった人)", age: 68,
     look: { bg: "#cfd3dc", skin: "#f0c8a8", hair: "#f4f4f4", hairStyle: "bald", coat: "#4b3a5c", shirt: "#f7f1e6", extra: "mustache" }
   },
   characters: [
     {
       id: "emma", name: "Emma Willow", short: "Emma", age: 26,
-      role: "Mr. Willow's daughter", roleJa: "ウィロウ氏の娘。ピアノが得意",
+      role: "Mr. Willow's daughter", about: "She plays the piano well.", roleJa: "ウィロウ氏の娘。ピアノが得意",
       look: { bg: "#bfe3f2", skin: "#f3cfb3", hair: "#6b3f22", hairStyle: "long", coat: "#1f6f78", shirt: "#1f6f78", extra: "pearls" },
       greet: ["Hello, detective. Please find the person who killed my father.", "こんばんは、探偵さん。父を殺した人を見つけてください。"]
     },
     {
       id: "tom", name: "Tom Willow", short: "Tom", age: 22,
-      role: "Mr. Willow's nephew", roleJa: "ウィロウ氏のおい。館に住んでいる",
+      role: "Mr. Willow's nephew", about: "He lives in this house.", roleJa: "ウィロウ氏のおい。館に住んでいる",
       look: { bg: "#f6dc8c", skin: "#f1c6a2", hair: "#e3b04b", hairStyle: "messy", coat: "#8a5a2b", shirt: "#fdfbf6", extra: "open" },
       greet: ["What? You want to talk to me? I didn't do anything!", "なに? ぼくと話したいの? ぼくは何もしてないよ!"]
     },
     {
       id: "lane", name: "Dr. Sarah Lane", short: "Dr. Lane", age: 52,
-      role: "Mr. Willow's doctor and old friend", roleJa: "ウィロウ氏の主治医で古い友人。夕食に招かれていた",
+      role: "Mr. Willow's doctor and old friend", about: "She came for dinner tonight.", roleJa: "ウィロウ氏の主治医で古い友人。夕食に招かれていた",
       look: { bg: "#d7ead2", skin: "#eec3a3", hair: "#a9a9b3", hairStyle: "bob", coat: "#2f4b3a", shirt: "#f4efe8", extra: "glasses stetho" },
       greet: ["Good evening, detective. I'm Dr. Sarah Lane. I'll help you. Ask me anything.", "こんばんは、探偵さん。サラ・レーンです。お手伝いします。何でも聞いてください。"]
     },
     {
       id: "ben", name: "Ben Carter", short: "Ben", age: 61,
-      role: "The butler", roleJa: "執事。20年この館で働いている",
+      role: "The butler", about: "He has worked here for 20 years.", roleJa: "執事。20年この館で働いている",
       look: { bg: "#e5dcef", skin: "#e9b996", hair: "#8c8c8c", hairStyle: "side", coat: "#1d1a22", shirt: "#ffffff", extra: "bowtie" },
       greet: ["Good evening, detective. I'm Ben, the butler. I found Mr. Willow at 10:00.", "こんばんは、探偵様。執事のベンでございます。10時にウィロウ様を見つけたのは私です。"]
     },
     {
       id: "lucy", name: "Lucy Hill", short: "Lucy", age: 45,
-      role: "The cook", roleJa: "料理人。館の食事を全部作っている",
+      role: "The cook", about: "She cooks all the meals in the house.", roleJa: "料理人。館の食事を全部作っている",
       look: { bg: "#f7cfc6", skin: "#f3cdb0", hair: "#c4472c", hairStyle: "cap", coat: "#ffffff", shirt: "#ffffff", extra: "apron" },
       greet: ["Oh, detective! This is terrible. Please ask me anything.", "まあ、探偵さん! なんてひどいこと。何でも聞いてください。"]
     }
@@ -498,12 +498,23 @@ window.SCENARIO = {
     closing: ["Five people were in the house. Ask them questions. Read their answers carefully. Someone is lying!", "館には5人がいました。質問をして、答えをよく読みましょう。だれかがうそをついています!"]
   },
 
-  /* 館の見取り図(北側の部屋 / 廊下 / 南側の部屋) */
+  /* 館の見取り図(1階)。図そのものは game.js の floorPlan() で描く。
+     左の列:音楽室・書斎・図書室/まん中:廊下(上に2階への階段、下に玄関)/右の列:台所(地下室へのドア)・食堂・居間 */
   map: {
-    north: [["library", "Library", "図書室"], ["study", "Study", "書斎"], ["music", "Music room", "音楽室"]],
-    south: [["living", "Living room", "居間"], ["dining", "Dining room", "食堂"], ["kitchen", "Kitchen", "台所"]],
-    hall: ["Hall", "廊下"],
-    notes: ["地下室(Cellar)へのドアは台所の中にあります。", "2階の寝室への階段は、廊下の台所側の端にあります。"]
+    title: "Ground floor",
+    labels: {
+      music: "Music room", study: "Study", library: "Library",
+      kitchen: "Kitchen", dining: "Dining room", living: "Living room",
+      hall: "Hall", stairs: "Stairs ↑", bedrooms: ["to the", "bedrooms"],
+      cellar: "Cellar ↓", door: "Front door", crime: "Crime scene"
+    },
+    /* 「日本語訳を見る」を押したときだけ、図の下に出す */
+    words: [
+      ["Music room", "音楽室"], ["Study", "書斎"], ["Library", "図書室"],
+      ["Kitchen", "台所"], ["Dining room", "食堂"], ["Living room", "居間"],
+      ["Hall", "廊下"], ["Stairs", "階段(2階の寝室へ)"], ["Cellar", "地下室(台所からおりる)"],
+      ["Front door", "玄関"], ["Crime scene", "事件現場"]
+    ]
   },
 
   /* ---------- 答え合わせ ---------- */
