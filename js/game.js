@@ -215,7 +215,8 @@
       '<div lang="en"><b>' + esc(c.name) + "</b><small>" + esc(c.role) + "</small><small>" + esc(c.about) + "</small>" +
       (ja ? '<small class="pja" lang="ja">' + esc(c.roleJa) + "</small>" : "") + "</div></div>";
     $("#people").innerHTML = card(SC.victim, true) + SC.characters.map(c => card(c, false)).join("");
-    $("#btn-go").textContent = S.started ? "Back to the investigation" : "Start the investigation";
+    const goLabel = S.started ? ["Back to the investigation", "聞き込みに戻る"] : ["Start the investigation", "聞き込みを始める"];
+    $("#btn-go").innerHTML = '<span lang="en">' + goLabel[0] + "</span>" + (ja ? '<small lang="ja">' + goLabel[1] + "</small>" : "");
   }
 
   /* ---------- 聞き込み ---------- */

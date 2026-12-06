@@ -107,6 +107,8 @@ h2{font:400 clamp(30px,4vw,44px)/1.05 var(--f-title)}
 .person .pja{color:var(--muted);margin-top:4px;font-size:12.5px}
 .person.victim{opacity:.85}
 .case-foot{display:flex;justify-content:center;margin-top:28px}
+.btn.go{flex-direction:column;gap:2px}
+.btn.go small{font-size:13px;font-weight:700;opacity:.8}
 
 /* play */
 .play{display:flex;flex-direction:column;height:100%;min-height:100svh}
