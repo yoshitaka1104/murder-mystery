@@ -4,7 +4,7 @@
    答えのキーは「人物.質問の型.話題」(例: lane.at.930)で、決め手の判定に使います。 */
 window.SCENARIO = {
   id: "willow-a2",
-  version: 2,
+  version: 3,
   title: "Murder at Willow Hall",
   titleJa: "ウィロウ館の殺人",
   level: "標準(CEFR A2)",
@@ -15,7 +15,9 @@ window.SCENARIO = {
     time: [
       { id: "830", text: "8:30" },
       { id: "900", text: "9:00" },
+      { id: "915", text: "9:15" },
       { id: "930", text: "9:30" },
+      { id: "945", text: "9:45" },
       { id: "1000", text: "10:00" }
     ],
     person: [
@@ -205,34 +207,40 @@ window.SCENARIO = {
       at: {
         "830": ["I was in the living room. I was drinking coffee with Dr. Lane.", "居間にいました。レーン先生とコーヒーを飲んでいました。"],
         "900": ["I went to the music room. I started to play the piano.", "音楽室へ行きました。ピアノをひき始めました。"],
+        "915": ["I went to the kitchen. I wanted some water.", "台所へ行きました。水が飲みたかったんです。"],
         "930": ["I was in the music room. I was playing the piano.", "音楽室にいました。ピアノをひいていました。"],
+        "945": ["I was in the living room. On the way, at 9:40, I saw a woman in the hall. She came out of the study and went into the library. It was dark, so I didn't see her face.", "居間にいました。行くとちゅうの9時40分に、廊下で女の人を見ました。書斎から出てきて、図書室へ入っていきました。暗かったので、顔は見えませんでした。"],
         "1000": ["I was in the living room. I was reading a magazine. Then I heard Ben shout.", "居間にいました。雑誌を読んでいました。そのとき、ベンのさけび声が聞こえました。"]
       },
       with: {
         "830": ["Dr. Lane was with me. Tom was there too, but he went to the study at 8:30.", "レーン先生と一緒でした。トムもいましたが、8時半に書斎へ行きました。"],
         "900": ["Nobody. I was alone in the music room.", "だれも。音楽室に一人でいました。"],
+        "915": ["Lucy was in the kitchen. Then Tom came in, too.", "台所にはルーシーがいました。そのあと、トムも入ってきました。"],
         "930": ["Nobody. I was alone. I was playing the piano.", "だれも。一人でピアノをひいていました。"],
+        "945": ["Nobody. I was alone in the living room.", "だれも。居間に一人でいました。"],
         "1000": ["Nobody. I was alone in the living room.", "だれも。居間に一人でいました。"]
       },
       hear: {
         "830": ["Yes. Tom and my father were shouting in the study. Tom wanted money again.", "はい。トムと父が書斎でどなり合っていました。トムはまたお金をほしがっていたんです。"],
         "900": ["No. I only heard my piano.", "いいえ。自分のピアノの音だけです。"],
+        "915": ["No. I was in the kitchen with Lucy.", "いいえ。ルーシーと台所にいました。"],
         "930": ["No. I was playing the piano, so I didn't hear anything.", "いいえ。ピアノをひいていたので、何も聞こえませんでした。"],
+        "945": ["No. The storm was very loud.", "いいえ。嵐の音がとても大きかったので。"],
         "1000": ["Yes. Ben shouted, 'Help!' I ran to the study.", "はい。ベンが「助けて!」とさけびました。私は書斎へ走りました。"]
       },
       see: {
         george: ["Yes, at dinner. After dinner, he went to his study. I didn't see him again before 10:00.", "はい、夕食のときに。夕食のあと、父は書斎へ行きました。10時までは、もう会っていません。"],
-        tom: ["Yes. He was in the living room after dinner. At 8:30 he went to the study. I didn't see him again before 10:00.", "はい。夕食のあと居間にいました。8時半に書斎へ行って、10時までは見ていません。"],
-        lane: ["Yes. At about 9:40, I went to the living room. I saw Dr. Lane in the hall. She was walking from the study to the library. She looked very pale.", "はい。9時40分ごろ、居間へ行くときに、廊下でレーン先生を見ました。書斎のほうから図書室へ歩いていました。とても顔色が悪かったです。"],
+        tom: ["Yes. After dinner, he was in the living room. At 8:30 he went to the study. Then at 9:15, I saw him in the kitchen.", "はい。夕食のあと居間にいて、8時半に書斎へ行きました。それから9時15分に、台所で見ました。"],
+        lane: ["Yes. After dinner, we had coffee in the living room. Then I saw her at 10:00.", "はい。夕食のあと、居間で一緒にコーヒーを飲みました。それから10時に会いました。"],
         ben: ["Yes. At 10:00, he was shouting at the study door.", "はい。10時に、書斎のドアのところでさけんでいました。"],
-        lucy: ["No. She was in the kitchen all evening, I think.", "いいえ。ルーシーはずっと台所にいたと思います。"]
+        lucy: ["Yes. At 9:15 I saw her in the kitchen.", "はい。9時15分に台所で見ました。"]
       },
       go: {
         study: ["Yes, but only at 10:00, after Ben shouted. Not before.", "はい。でも10時、ベンがさけんだあとだけです。その前は行っていません。"],
         library: ["No, I didn't.", "いいえ、行っていません。"],
-        music: ["Yes. I played the piano there from 9:00 to 9:40.", "はい。9時から9時40分まで、そこでピアノをひいていました。"],
+        music: ["Yes. I played the piano there from 9:00 to 9:40. But at 9:15, I went to the kitchen for a few minutes.", "はい。9時から9時40分まで、そこでピアノをひいていました。でも9時15分に、少しだけ台所へ行きました。"],
         dining: ["Only for dinner.", "夕食のときだけです。"],
-        kitchen: ["No, I didn't.", "いいえ、行っていません。"],
+        kitchen: ["Yes. At 9:15 I went there for some water.", "はい。9時15分に、水を飲みに行きました。"],
         cellar: ["No. I never go to the cellar. It's dark and cold!", "いいえ。地下室には行きません。暗くて寒いんです!"]
       },
       think: {
@@ -253,19 +261,25 @@ window.SCENARIO = {
       at: {
         "830": ["I was in my uncle's study. We were talking... OK, we were arguing.", "おじさんの書斎にいたよ。話をしていて…わかったよ、言い合いをしていたんだ。"],
         "900": ["I was in my room. I was angry, so I went to my room at 8:45.", "自分の部屋にいた。腹が立ったから、8時45分に部屋へ行ったんだ。"],
+        "915": ["I was in my room. I was listening to music.", "自分の部屋にいたよ。音楽を聞いていた。"],
         "930": ["I was in my room. I was sleeping.", "自分の部屋にいた。寝ていたよ。"],
+        "945": ["I was in my room. I was still sleeping.", "部屋にいたよ。まだ寝ていた。"],
         "1000": ["I was in my room. Then I heard Ben shout.", "部屋にいた。そうしたら、ベンのさけび声が聞こえたんだ。"]
       },
       with: {
         "830": ["My uncle. It was just the two of us.", "おじさんだよ。二人だけだった。"],
         "900": ["Nobody. I was alone.", "だれも。一人だったよ。"],
+        "915": ["Nobody. I was alone in my room.", "だれも。部屋に一人だった。"],
         "930": ["Nobody. I was alone in my room.", "だれも。部屋に一人でいた。"],
+        "945": ["Nobody. I was alone.", "だれも。一人だったよ。"],
         "1000": ["Nobody. I was alone.", "だれも。一人だったよ。"]
       },
       hear: {
         "830": ["Well, I was the one shouting. My uncle and I had a big argument.", "まあ、どなっていたのはぼくだよ。おじさんと大げんかしたんだ。"],
         "900": ["I heard Emma's piano.", "エマのピアノが聞こえた。"],
+        "915": ["No. I didn't hear anything.", "いや。何も聞いていない。"],
         "930": ["No. I was sleeping, so I didn't hear anything.", "いや。寝ていたから、何も聞いていない。"],
+        "945": ["No. I was sleeping.", "いや。寝ていたから。"],
         "1000": ["Yes. Ben shouted, 'Help!' So I ran downstairs.", "うん。ベンが「助けて!」ってさけんだ。だから下へ走っていった。"]
       },
       see: {
@@ -287,7 +301,7 @@ window.SCENARIO = {
         george: ["He was rich, but he never helped me.", "お金持ちだったけど、ぼくを全然助けてくれなかった。"],
         emma: ["She's OK. But now she'll get a lot of money, right?", "まあ、いい人だよ。でも、これで大金が手に入るんだよね?"],
         lane: ["She's nice. But these days, she always looks worried.", "いい人だよ。でも最近、いつも心配そうな顔をしている。"],
-        ben: ["He's boring, but he works hard.", "つまらない人だけど、よく働くよ。"],
+        ben: ["He's boring. But he took the tea to my uncle, right?", "つまらない人だよ。でも、おじさんに紅茶を運んだのはベンだよね?"],
         lucy: ["She's kind. She gives me cake.", "やさしいよ。ケーキをくれるんだ。"]
       },
       know: {
@@ -301,19 +315,25 @@ window.SCENARIO = {
       at: {
         "830": ["I was in the living room with Emma. We were drinking coffee.", "エマと居間にいました。コーヒーを飲んでいました。"],
         "900": ["I went to the library. I wanted to read a book.", "図書室へ行きました。本を読みたかったので。"],
+        "915": ["I was in the library. I was reading a book.", "図書室にいました。本を読んでいました。"],
         "930": ["I was in the library. I was reading a book.", "図書室にいました。本を読んでいました。"],
+        "945": ["I was in the library. I was still reading.", "図書室にいました。まだ本を読んでいました。"],
         "1000": ["I was in the library. Then I heard Ben shout, so I ran to the study.", "図書室にいました。そのときベンのさけび声が聞こえたので、書斎へ走りました。"]
       },
       with: {
         "830": ["Emma was with me. Tom was there too, but he left at 8:30.", "エマと一緒でした。トムもいましたが、8時半に出ていきました。"],
         "900": ["Nobody. I was alone in the library.", "だれも。図書室に一人でいました。"],
+        "915": ["Nobody. I was alone in the library.", "だれも。図書室に一人でいました。"],
         "930": ["Nobody. I was alone in the library.", "だれも。図書室に一人でいました。"],
+        "945": ["Nobody. I was alone in the library.", "だれも。図書室に一人でいました。"],
         "1000": ["Nobody. I was alone until Ben shouted.", "だれも。ベンがさけぶまで一人でした。"]
       },
       hear: {
         "830": ["Yes. Tom and George were shouting in the study. Tom was very angry.", "はい。トムとジョージが書斎でどなり合っていました。トムはとても怒っていました。"],
         "900": ["I heard Emma's piano. She plays very well.", "エマのピアノが聞こえました。とても上手なんですよ。"],
+        "915": ["Yes. Emma's piano stopped for a while. Then it started again.", "はい。エマのピアノがしばらく止まりました。それからまた鳴り始めました。"],
         "930": ["No. The library was very quiet.", "いいえ。図書室はとても静かでした。"],
+        "945": ["No. Only the rain.", "いいえ。雨の音だけです。"],
         "1000": ["Yes. Ben shouted, 'Help!' I ran to the study. But it was too late.", "はい。ベンが「助けて!」とさけびました。書斎へ走りましたが、もう手遅れでした。"]
       },
       see: {
@@ -332,16 +352,16 @@ window.SCENARIO = {
         cellar: ["No, I didn't.", "いいえ、行っていません。"]
       },
       think: {
-        george: ["He was my best friend. We never had any problems.", "親友でした。もめごとなんて一度もありませんでした。"],
-        emma: ["She's a sweet girl. And now she'll get all of her father's money.", "かわいいお嬢さんです。それに、これでお父さんのお金が全部手に入りますね。"],
-        tom: ["He was very angry tonight. I think you should talk to Tom.", "今夜はとても怒っていました。トムと話したほうがいいと思いますよ。"],
-        ben: ["He's a very good butler.", "とても優秀な執事です。"],
+        george: ["He was a good friend. We never argued.", "いい友人でした。けんかをしたことは一度もありません。"],
+        emma: ["She's a sweet girl. She plays the piano very well.", "かわいいお嬢さんです。ピアノがとても上手なんですよ。"],
+        tom: ["He's a nice boy. But he argued with George tonight.", "いい子ですよ。でも今夜は、ジョージと言い争っていました。"],
+        ben: ["He's a good butler. He always takes George's tea at 9:00.", "優秀な執事です。いつも9時に、ジョージに紅茶を運ぶんです。"],
         lucy: ["She's a good cook. Her bread is wonderful.", "腕のいい料理人です。彼女のパンはすばらしいんですよ。"]
       },
       know: {
         tea: ["Tea? I didn't drink tea tonight. I had coffee after dinner.", "紅茶? 今夜は紅茶を飲んでいません。夕食のあとはコーヒーでした。"],
         letter: ["The letter to his lawyer? No, I don't know anything about it.", "弁護士への手紙のことですか? いいえ、何も知りません。"],
-        money: ["Money? I don't need money. I'm a doctor.", "お金? お金には困っていません。医者ですから。"]
+        money: ["George's money? I don't know anything about it.", "ジョージのお金ですか? 何も知りません。"]
       }
     },
 
@@ -349,26 +369,32 @@ window.SCENARIO = {
       at: {
         "830": ["I was in the dining room. I was cleaning the table.", "食堂にいました。テーブルを片づけていました。"],
         "900": ["I was in the study. I took tea to Mr. Willow.", "書斎にいました。ウィロウ様に紅茶をお持ちしました。"],
+        "915": ["I was in the dining room. I was cleaning the floor.", "食堂にいました。床をそうじしていました。"],
         "930": ["I went to the library to close the windows. The storm was very strong.", "窓を閉めに図書室へ行きました。嵐がとても強かったので。"],
+        "945": ["I was in the kitchen with Lucy. We were talking about the storm.", "ルーシーと台所にいました。嵐の話をしていました。"],
         "1000": ["I went to the study to take the cup. Then I found Mr. Willow. He was dead in his chair.", "カップを下げに書斎へ行きました。そこでウィロウ様を見つけたのです。いすに座ったまま亡くなっていました。"]
       },
       with: {
         "830": ["Nobody. I was alone in the dining room.", "だれも。食堂に一人でいました。"],
         "900": ["Mr. Willow. I gave him his tea.", "ウィロウ様です。紅茶をお渡ししました。"],
+        "915": ["Nobody. I was alone in the dining room.", "だれも。食堂に一人でいました。"],
         "930": ["Nobody. I was alone in the library.", "だれも。図書室に一人でいました。"],
+        "945": ["Lucy was with me in the kitchen.", "台所でルーシーと一緒でした。"],
         "1000": ["Lucy was with me in the kitchen until 10:00. Then I went to the study alone.", "10時までは台所でルーシーと一緒でした。それから一人で書斎へ行きました。"]
       },
       hear: {
         "830": ["Yes. Tom and Mr. Willow were shouting in the study. Tom said, 'I need money!'", "はい。トム様とウィロウ様が書斎でどなり合っていました。トム様は「お金が必要なんだ!」と言っていました。"],
         "900": ["Yes. I heard Emma's piano. She started to play at 9:00.", "はい。エマ様のピアノが聞こえました。9時にひき始められました。"],
-        "930": ["Yes. I walked past the study. I heard Mr. Willow's voice. He said, 'Sarah, I want my money back by Friday!' He sounded angry.", "はい。書斎の前を通ったとき、ウィロウ様の声が聞こえました。「サラ、金曜までに金を返してくれ!」とおっしゃっていました。怒っているようでした。"],
+        "915": ["Yes. At about 9:15, the piano stopped. Then I heard someone walking in the hall.", "はい。9時15分ごろ、ピアノの音が止まりました。それから、廊下をだれかが歩く音がしました。"],
+        "930": ["Yes. I walked past the study. Mr. Willow was talking with someone. He said, 'I want my money back by Friday!' I didn't hear the other person.", "はい。書斎の前を通ったとき、ウィロウ様がだれかと話していました。「金曜までに金を返してくれ!」とおっしゃっていました。相手の声は聞こえませんでした。"],
+        "945": ["Only the rain. The storm was very loud.", "雨の音だけです。嵐がとてもひどかったので。"],
         "1000": ["Before 10:00, I only heard the rain. Then I found Mr. Willow, and I shouted for help.", "10時より前は、雨の音だけでした。そのあとウィロウ様を見つけて、助けを呼んでさけびました。"]
       },
       see: {
         george: ["Yes. At 9:00 I took tea to him. He drank some and said, 'Good tea, Ben.' He was writing a letter. At 10:00, I found him dead.", "はい。9時に紅茶をお持ちしました。少し飲まれて「おいしいよ、ベン」とおっしゃいました。手紙を書いておられました。10時に、亡くなっているのを見つけました。"],
-        emma: ["At dinner, and at 10:00. I heard her piano from 9:00 to about 9:40.", "夕食のときと、10時に。9時から9時40分ごろまで、ピアノの音が聞こえていました。"],
+        emma: ["At dinner, and at 10:00. I heard her piano until about 9:40.", "夕食のときと、10時に。9時40分ごろまで、ピアノの音が聞こえていました。"],
         tom: ["At 8:45 he came out of the study. He was very angry. I didn't see him after that.", "8時45分に書斎から出てこられました。とても怒っていました。そのあとは見ていません。"],
-        lane: ["At 9:00 she said, 'I'm going to the library.' But at 9:30, she wasn't in the library.", "9時に「図書室へ行きます」とおっしゃいました。でも9時半には、図書室にいらっしゃいませんでした。"],
+        lane: ["Yes. At 9:00 she said, 'I'm going to the library.' After that, I didn't see her before 10:00.", "はい。9時に「図書室へ行きます」とおっしゃいました。そのあとは、10時まで見ていません。"],
         lucy: ["Yes. From 9:35 to 10:00, I was with Lucy in the kitchen.", "はい。9時35分から10時まで、台所でルーシーと一緒でした。"]
       },
       go: {
@@ -380,16 +406,16 @@ window.SCENARIO = {
         cellar: ["No, not tonight.", "いいえ、今夜は行っていません。"]
       },
       think: {
-        george: ["He was a good master. But last week, he was very angry with Dr. Lane.", "よいご主人でした。でも先週、レーン先生にひどく怒っておられました。"],
+        george: ["He was a good master. He was strict, but kind to us.", "よいご主人でした。厳しい方でしたが、私たちにはやさしくしてくださいました。"],
         emma: ["She's a kind lady. She loved her father.", "やさしいお嬢様です。お父様が大好きでした。"],
         tom: ["He's young, and he always needs money. But he's not a bad boy.", "お若くて、いつもお金に困っておられます。でも、悪い方ではありません。"],
-        lane: ["Last week, she and Mr. Willow argued about money. She borrowed a lot of money from him.", "先週、先生とウィロウ様はお金のことで言い争っていました。先生はウィロウ様から大金を借りていたのです。"],
+        lane: ["She's Mr. Willow's doctor. She comes here every week.", "ウィロウ様の主治医です。毎週こちらにいらっしゃいます。"],
         lucy: ["She's my friend. We work together every day.", "友人です。毎日一緒に働いています。"]
       },
       know: {
         tea: ["Lucy made it at 9:00, and I took it to the study. Mr. Willow drank some. He said, 'Good tea, Ben.'", "9時にルーシーがいれて、私が書斎へ運びました。ウィロウ様は少し飲まれて「おいしいよ、ベン」とおっしゃいました。"],
         letter: ["At 9:00 he was writing a letter. He said, 'This letter is very important.' I didn't read it. At 10:00, the letter wasn't on the desk.", "9時に手紙を書いておられました。「この手紙はとても大切なんだ」と。私は読んでいません。10時には、その手紙は机の上にありませんでした。"],
-        money: ["Mr. Willow lent a lot of money to Dr. Lane. Last week he said to her, 'Pay me back by Friday!'", "ウィロウ様はレーン先生に大金を貸していました。先週、「金曜までに返してくれ!」とおっしゃっていました。"]
+        money: ["Mr. Willow was very rich. Tom always asked him for money.", "ウィロウ様はとてもお金持ちでした。トム様はいつもお金をねだっておられました。"]
       }
     },
 
@@ -397,27 +423,33 @@ window.SCENARIO = {
       at: {
         "830": ["I was in the kitchen. I was washing the dishes.", "台所にいました。お皿を洗っていました。"],
         "900": ["I was in the kitchen. I made tea for Mr. Willow, and Ben took it to him.", "台所にいました。ウィロウ様の紅茶をいれて、ベンが運びました。"],
-        "930": ["I was in the kitchen. I was making bread for tomorrow.", "台所にいました。明日のパンを作っていました。"],
+        "915": ["I was in the kitchen. I started to make bread for tomorrow.", "台所にいました。明日のパンを作り始めました。"],
+        "930": ["I was in the kitchen. I was still making bread.", "台所にいました。まだパンを作っていました。"],
+        "945": ["I was in the kitchen with Ben. We were talking.", "ベンと台所にいました。おしゃべりをしていました。"],
         "1000": ["I was in the kitchen with Ben. Then he went to the study, and I heard him shout.", "ベンと台所にいました。そのあとベンが書斎へ行って、さけび声が聞こえました。"]
       },
       with: {
         "830": ["Nobody. I was alone.", "だれも。一人でした。"],
         "900": ["Ben. He came to get the tea.", "ベンです。紅茶を取りに来ました。"],
+        "915": ["Emma came in. She wanted some water. Then Tom came in, too.", "エマさんが来ました。水がほしかったんです。そのあと、トムさんも来ました。"],
         "930": ["Nobody. I was alone. I was busy with the bread.", "だれも。一人でした。パン作りでいそがしかったんです。"],
-        "1000": ["Ben was with me. He came back at 9:35.", "ベンが一緒でした。9時35分に戻ってきたんです。"]
+        "945": ["Ben. He came back to the kitchen at 9:35.", "ベンです。9時35分に台所へ戻ってきました。"],
+        "1000": ["Ben was with me. Then he went to the study.", "ベンが一緒でした。そのあと書斎へ行きました。"]
       },
       hear: {
         "830": ["Yes. Somebody was shouting in the study. It was very loud.", "はい。だれかが書斎でどなっていました。とても大きな声でした。"],
         "900": ["Yes, Emma's piano. It's beautiful.", "はい、エマさんのピアノです。きれいな音でした。"],
+        "915": ["Only the rain.", "雨の音だけです。"],
         "930": ["Only the rain and the piano. The kitchen is far from the study.", "雨とピアノの音だけです。台所は書斎から遠いんです。"],
+        "945": ["Only the rain. Ben and I were talking.", "雨の音だけです。ベンとおしゃべりをしていました。"],
         "1000": ["Yes. Ben shouted, 'Help! Help!' It was terrible.", "はい。ベンが「助けて! 助けて!」とさけびました。おそろしかったです。"]
       },
       see: {
         george: ["No. I didn't see him after dinner. I was in the kitchen.", "いいえ。夕食のあとは見ていません。台所にいましたから。"],
-        emma: ["No. But I heard her piano until about 9:40.", "いいえ。でも、9時40分ごろまでピアノの音が聞こえていました。"],
+        emma: ["Yes. At 9:15 she came to the kitchen for some water. At 9:20 she went back, and I heard the piano again.", "はい。9時15分に、水を飲みに台所へ来ました。9時20分に戻っていって、またピアノの音が聞こえました。"],
         tom: ["Yes. At 9:15 he came into the kitchen and went down to the cellar. He came up at 9:50 with two bottles of wine. He didn't come up before that. I was next to the cellar door all the time.", "はい。9時15分に台所に来て、地下室へおりていきました。9時50分にワインを2本持って上がってきました。それより前には上がってきていません。私はずっと地下室のドアのそばにいました。"],
         lane: ["No. I didn't see her after dinner.", "いいえ。夕食のあとは見ていません。"],
-        ben: ["At 9:00 he took the tea. At 9:35 he came back to the kitchen. He said, 'Dr. Lane isn't in the library. Is she with Mr. Willow?'", "9時に紅茶を運んでいきました。9時35分に台所へ戻ってきて、「レーン先生が図書室にいない。ウィロウ様と一緒なのかな?」と言いました。"]
+        ben: ["At 9:00 he took the tea. At 9:35 he came back to the kitchen. He said, 'The library is empty, but the lamp is on. Strange!'", "9時に紅茶を運んでいきました。9時35分に台所へ戻ってきて、「図書室にはだれもいないのに、ランプがついている。変だな」と言いました。"]
       },
       go: {
         study: ["No. I didn't go there tonight.", "いいえ。今夜は行っていません。"],
@@ -425,19 +457,19 @@ window.SCENARIO = {
         music: ["No, I didn't.", "いいえ、行っていません。"],
         dining: ["Yes, before dinner. I put the food on the table.", "はい、夕食の前に。料理をテーブルに並べました。"],
         kitchen: ["Of course! I was in the kitchen all evening.", "もちろん! 一晩中、台所にいました。"],
-        cellar: ["No. But Tom went there at 9:15.", "いいえ。でも、トムさんが9時15分に行きました。"]
+        cellar: ["No, I didn't. But I was next to the cellar door all evening.", "いいえ、行っていません。でも、一晩中、地下室のドアのそばにいました。"]
       },
       think: {
         george: ["He was strict, but he was good to us.", "厳しい方でしたが、私たちにはよくしてくれました。"],
         emma: ["She's a sweet lady.", "やさしいお嬢さんです。"],
         tom: ["He's not a bad boy. But he likes wine too much.", "悪い子ではありません。でも、ワインが好きすぎるんです。"],
-        lane: ["She comes here every week. These days, she looks very tired.", "毎週ここに来られます。最近、とても疲れた顔をしています。"],
+        lane: ["She comes here every week. She always says my bread is wonderful.", "毎週いらっしゃいます。いつも私のパンをほめてくださるんです。"],
         ben: ["He's very honest. He never tells lies.", "とても正直な人です。うそは絶対につきません。"]
       },
       know: {
         tea: ["I made it at 9:00. It was his usual tea. Ben took it to him.", "9時に私がいれました。いつもの紅茶です。ベンが運びました。"],
         letter: ["A letter? No, I don't know anything about it.", "手紙? いいえ、何も知りません。"],
-        money: ["Tom always asks for money. And I heard Dr. Lane has money problems.", "トムさんはいつもお金をねだります。それに、レーン先生もお金に困っていると聞きました。"]
+        money: ["Last week, Mr. Willow said to me, 'My doctor never pays me back!' He was very angry.", "先週、ウィロウ様が私に「わしの主治医は、ちっとも金を返さん!」とおっしゃいました。とても怒っていました。"]
       }
     }
   },
@@ -460,9 +492,7 @@ window.SCENARIO = {
   /* When 〜? や Where was Tom? などで聞かれたときの答え。
      ここにない答えは、最初の Yes / No を外して使う(「No, I didn't.」のように外すと文にならないものだけ書く) */
   whAnswers: {
-    "emma.see.lucy": ["I didn't see her. She was in the kitchen all evening, I think.", "見ていません。ルーシーはずっと台所にいたと思います。"],
     "emma.go.library": ["I didn't go there.", "行っていません。"],
-    "emma.go.kitchen": ["I didn't go there.", "行っていません。"],
     "tom.go.library": ["I didn't go there. I don't like books.", "行ってないよ。本は好きじゃない。"],
     "tom.go.music": ["I didn't go there.", "行ってないよ。"],
     "tom.go.cellar": ["...OK. I went to the cellar at 9:15. I took two bottles of my uncle's expensive wine. I wanted to sell them. I was there until 9:50. But I didn't kill him! Ask Lucy.", "…わかったよ。9時15分に地下室へ行って、おじさんの高いワインを2本持ち出した。売るつもりだったんだ。9時50分までそこにいた。でも殺してなんかいない! ルーシーに聞いてよ。"],
@@ -472,22 +502,21 @@ window.SCENARIO = {
     "lane.go.cellar": ["I didn't go there.", "行っていません。"],
     "ben.go.music": ["I didn't go there. But I heard Emma's piano.", "行っていません。でも、エマ様のピアノは聞こえました。"],
     "ben.go.cellar": ["I didn't go there tonight.", "今夜は行っていません。"],
-    "lucy.see.emma": ["I didn't see her. But I heard her piano until about 9:40.", "見ていません。でも、9時40分ごろまでピアノの音が聞こえていました。"],
     "lucy.go.library": ["I didn't go there.", "行っていません。"],
     "lucy.go.music": ["I didn't go there.", "行っていません。"],
-    "lucy.go.cellar": ["I didn't go there. But Tom went there at 9:15.", "行っていません。でも、トムさんが9時15分に行きました。"]
+    "lucy.go.cellar": ["I didn't go there. But I was next to the cellar door all evening.", "行っていません。でも、一晩中、地下室のドアのそばにいました。"]
   },
 
   /* ---------- 事件ファイル ---------- */
   caseFile: {
     en: [
       "It was a dark and stormy night. Your car stopped near an old house, Willow Hall. At 10:30 p.m., you knocked on the door. The butler, Ben, opened it. 'Please help us!' he said. 'Mr. Willow is dead!'",
-      "Mr. George Willow was dead in his chair in the study. There was a cup of tea on his desk. The tea had a strange smell. Someone put poison in it!",
+      "Mr. George Willow was dead in his chair in the study. There was a cup of tea on his desk. The tea had a strange smell. Someone put poison in it! This poison works very fast.",
       "Because of the storm, the police can't come until the morning. You are a detective. Find the killer!"
     ],
     ja: [
       "暗い嵐の夜。あなたの車は古い屋敷「ウィロウ館」の近くで止まってしまいました。夜10時半、あなたが扉をたたくと、執事のベンが開けてくれました。「助けてください! ウィロウ様が亡くなったのです!」",
-      "ジョージ・ウィロウ氏は書斎のいすの上で亡くなっていました。机の上には紅茶のカップ。紅茶からは変なにおいがしました。だれかが毒を入れたのです!",
+      "ジョージ・ウィロウ氏は書斎のいすの上で亡くなっていました。机の上には紅茶のカップ。紅茶からは変なにおいがしました。だれかが毒を入れたのです! この毒は、飲むとすぐに効きます。",
       "嵐のせいで、警察は朝まで来られません。あなたは探偵です。犯人を見つけてください!"
     ],
     facts: [
@@ -521,16 +550,17 @@ window.SCENARIO = {
   culprit: "lane",
   evidence: {
     sets: {
-      L1: ["lane.at.930", "lane.with.930", "lane.go.library"],
+      L1: ["lane.at.930", "lane.with.930", "lane.go.library", "lane.hear.930"],
       L2: ["lane.go.study", "lane.see.george"],
       L3: ["lane.know.letter"],
       LM: ["lane.think.george", "lane.know.money"],
-      P1: ["ben.go.library", "ben.with.930", "ben.see.lane", "lucy.see.ben"],
-      P2: ["ben.hear.930", "emma.see.lane"],
+      P1: ["ben.go.library", "ben.with.930", "lucy.see.ben"],
+      P2: ["emma.at.945", "ben.hear.930"],
       P3: ["ben.know.letter"],
-      PM: ["ben.think.george", "ben.think.lane", "ben.know.money", "lucy.know.money", "ben.hear.930"]
+      PM: ["lucy.know.money"]
     },
-    /* 決め手の証言2つの点数(うそ+見破る証言の組)。kind: "motive" は動機を示す組 */
+    /* 決め手の証言2つの点数(うそ+見破る証言の組)。kind: "motive" は動機を示す組。
+       犯人と、この組のどれかが両方合っていたときだけ「解決」になる */
     pairs: [
       { lie: "L1", proof: "P1", points: 20 },
       { lie: "L1", proof: "P2", points: 20 },
@@ -543,32 +573,32 @@ window.SCENARIO = {
   solution: {
     summary: "犯人は、主治医のサラ・レーン先生(Dr. Sarah Lane)です。",
     motive: "レーン先生はウィロウ氏から大金を借りていて、返せずにいました。ウィロウ氏は「金曜までに返せ」とせまり、そのことを弁護士への手紙に書いていました。",
-    how: "9時20分ごろ、レーン先生は図書室をぬけ出して書斎へ行きました。お金の話をしている間に、ウィロウ氏が目をはなしたすきに、紅茶へ毒(強い薬)を入れました。弁護士への手紙を持ち去り、9時40分に図書室へ戻りました。",
+    how: "9時20分ごろ、レーン先生は図書室をぬけ出して書斎へ行きました。お金の話をしている間に、ウィロウ氏が目をはなしたすきに、紅茶へ毒(すぐに効く強い薬)を入れました。弁護士への手紙を持ち去り、9時40分に図書室へ戻りました。",
     timeline: [
       ["8:00", "夕食が終わる。ウィロウ氏は書斎へ。エマ・トム・レーン先生は居間でコーヒー。"],
       ["8:30", "トムが書斎でお金をねだり、大げんか。みんなにどなり声が聞こえる。"],
       ["8:45", "トムが怒って自分の部屋へ。"],
       ["9:00", "ベンが紅茶を運ぶ。ウィロウ氏は少し飲んで「おいしいよ」。手紙を書いていた。エマは音楽室でピアノ、レーン先生は図書室へ。"],
-      ["9:15", "トムが台所を通って地下室へ。ワインを盗みに行った。"],
-      ["9:20", "レーン先生がこっそり書斎へ。お金の話になる。"],
-      ["9:30", "ベンが書斎の前を通り「サラ、金曜までに金を返してくれ!」を聞く。図書室はだれもいなかった。"],
-      ["9:35", "ベンが台所へ。「レーン先生が図書室にいない」とルーシーに話す。"],
-      ["9:40", "レーン先生が書斎から図書室へ戻る。居間へ向かうエマが廊下でその姿を見る。"],
+      ["9:15", "エマが水を飲みに台所へ(ピアノが止まる)。トムも台所を通って地下室へ。ワインを盗みに行った。"],
+      ["9:20", "エマが音楽室に戻り、またピアノをひく。レーン先生がこっそり書斎へ。お金の話になる。"],
+      ["9:30", "ベンが書斎の前を通り「金曜までに金を返してくれ!」を聞く。図書室にはだれもいなかった。"],
+      ["9:35", "ベンが台所へ。「図書室にだれもいない」とルーシーに話す。このころ、レーン先生が紅茶に毒を入れ、手紙を持ち去る。"],
+      ["9:40", "レーン先生が書斎から図書室へ戻る。居間へ向かうエマが、暗い廊下でその姿を見る(顔は見えなかった)。"],
       ["9:50", "トムがワインを持って地下室から上がり、部屋へ。"],
       ["10:00", "ベンが書斎でウィロウ氏を見つける。"]
     ],
     clues: [
       {
         title: "9時半、図書室にはだれもいなかった",
-        text: "レーン先生は「9時半は図書室で本を読んでいた」「一人だった」と言いました。でもベンも「9時半に窓を閉めに図書室へ行った」と話しています。くわしく聞くと、ベンは「だれもいなかった」「図書室には一人だった」と答えます。ルーシーも、9時35分にベンが「レーン先生が図書室にいない」と言ったと証言しています。",
-        lie: ["lane.at.930", "lane.with.930", "lane.go.library"],
-        proof: ["ben.go.library", "ben.with.930", "ben.see.lane", "lucy.see.ben"]
+        text: "レーン先生は「9時半は図書室で本を読んでいた」「一人だった」「9時から10時までずっと図書室にいた」と言いました。でもベンは9時半に窓を閉めに図書室へ行き、「だれもいなかった。ランプがついていて、いすの上に本があった」と話しています。ルーシーも、9時35分にベンが「図書室にはだれもいない」と言ったと証言しています。",
+        lie: ["lane.at.930", "lane.with.930", "lane.go.library", "lane.hear.930"],
+        proof: ["ben.go.library", "ben.with.930", "lucy.see.ben"]
       },
       {
-        title: "書斎から聞こえた「サラ」",
-        text: "レーン先生は「夕食のあと書斎には行っていない」と言いました。でもベンは9時半に書斎から「サラ、金曜までに金を返してくれ!」という声を聞いています。レーン先生のファーストネームはサラです。エマも9時40分ごろ、レーン先生が書斎のほうから図書室へ歩くのを見ています。",
+        title: "書斎から出てきた女の人",
+        text: "レーン先生は「夕食のあと書斎には行っていない」と言いました。でもエマは9時40分に、女の人が書斎から出て図書室へ入るのを見ています(顔は見えませんでした)。館にいた女の人はエマ、ルーシー、レーン先生の3人で、ルーシーは9時35分からベンと台所にいました。図書室へ入ったのはレーン先生です。ベンも9時半に、書斎でウィロウ氏がだれかに「金曜までに金を返してくれ!」と言うのを聞いています。",
         lie: ["lane.go.study", "lane.see.george"],
-        proof: ["ben.hear.930", "emma.see.lane"]
+        proof: ["emma.at.945", "ben.hear.930"]
       },
       {
         title: "だれも知らないはずの「弁護士」",
@@ -577,36 +607,36 @@ window.SCENARIO = {
         proof: ["ben.know.letter"]
       },
       {
-        title: "お金のもめごと(動機)",
-        text: "レーン先生は「もめごとは一度もない」「お金には困っていない」と言いました。でもベンは、先生がウィロウ氏から大金を借りていて、先週言い争っていたと話しています。ルーシーも「先生はお金に困っていると聞いた」と言っています。",
+        title: "主治医の借金(動機)",
+        text: "レーン先生は「けんかをしたことは一度もない」「ジョージのお金のことは何も知らない」と言いました。でもルーシーは、先週ウィロウ氏が「わしの主治医は、ちっとも金を返さん!」と怒っていたと話しています。ウィロウ氏の主治医はレーン先生です。9時半にベンが聞いた「金曜までに金を返してくれ!」も、この借金のことでした。",
         lie: ["lane.think.george", "lane.know.money"],
-        proof: ["ben.think.lane", "ben.know.money", "ben.think.george", "lucy.know.money"]
+        proof: ["lucy.know.money"]
       }
     ],
     traps: [
       {
         who: "トム",
-        text: "トムは「9時半は部屋で寝ていた」とうそをつきました。でも本当は、地下室でおじさんのワインを盗んでいたのです。ルーシーが「9時15分から9時50分まで地下室から上がってこなかった」と証言しています。地下室のドアは台所にあるので、トムは書斎へ行けませんでした。",
-        keys: ["tom.at.930", "lucy.see.tom", "tom.go.cellar"]
+        text: "トムは「9時15分は部屋で音楽を聞いていた」「9時半は寝ていた」とうそをつきました。9時15分には、エマとルーシーが台所でトムを見ています。本当は、地下室でおじさんのワインを盗んでいたのです。ルーシーが「9時15分から9時50分まで地下室から上がってこなかった」と証言しています。地下室のドアは台所の中にあるので、トムは書斎へ行けませんでした。",
+        keys: ["tom.at.915", "tom.at.930", "emma.with.915", "lucy.see.tom", "tom.go.cellar"]
       },
       {
         who: "エマ",
-        text: "エマはお金を受けつぐので怪しく見えます。でも9時から9時40分まで、ベンもルーシーもピアノの音を聞いています。",
-        keys: ["emma.at.930", "ben.see.emma", "lucy.see.emma"]
+        text: "エマはお父さんのお金を受けつぐので怪しく見えます。ベンも、9時15分ごろピアノが止まり、廊下を歩く音がしたと話しています。でもそのときエマは台所で水を飲んでいて、9時20分にピアノへ戻りました(ルーシー)。9時半にも、ルーシーはピアノの音を聞いています。",
+        keys: ["ben.hear.915", "emma.at.915", "lucy.see.emma", "lucy.hear.930"]
       },
       {
-        who: "ベン",
-        text: "紅茶を運んだのはベンです。でも9時にウィロウ氏は紅茶を飲んで「おいしいよ」と言っています。そのときの紅茶には毒は入っていませんでした。",
-        keys: ["ben.see.george", "ben.know.tea"]
+        who: "ベンとルーシー",
+        text: "紅茶をいれたのはルーシー、運んだのはベンです。でも9時にウィロウ氏は紅茶を飲んで「おいしいよ、ベン」と言いました。この毒はすぐに効くので、そのときの紅茶には毒は入っていません。9時半にも、書斎でウィロウ氏の声がしています。9時35分から10時まで、ベンとルーシーは台所で一緒でした。",
+        keys: ["ben.see.george", "ben.know.tea", "lucy.with.945"]
       }
     ],
     vocab: [
       ["storm", "嵐"], ["butler", "執事"], ["cook", "料理人"], ["study", "書斎"], ["cellar", "地下室"],
-      ["nephew", "おい"], ["cousin", "いとこ"], ["poison", "毒"], ["alive", "生きている"], ["dead", "死んでいる"],
-      ["argue (argued)", "言い争う"], ["shout", "さけぶ"], ["borrow (borrowed)", "借りる"], ["lend (lent)", "貸す"],
-      ["pay back", "(お金を)返す"], ["lawyer", "弁護士"], ["pale", "顔色が悪い"], ["strict", "厳しい"],
+      ["nephew", "おい"], ["cousin", "いとこ"], ["poison", "毒"], ["work fast", "すぐに効く"], ["alive", "生きている"], ["dead", "死んでいる"],
+      ["argue (argued)", "言い争う"], ["shout", "さけぶ"], ["pay back", "(お金を)返す"], ["lawyer", "弁護士"], ["strict", "厳しい"],
       ["lazy", "なまけ者の"], ["honest", "正直な"], ["expensive", "値段が高い"], ["worried", "心配そうな"],
-      ["hall", "廊下、ホール"], ["magazine", "雑誌"]
+      ["hall", "廊下、ホール"], ["magazine", "雑誌"], ["face", "顔"], ["empty", "からっぽの、だれもいない"],
+      ["strange", "変な、ふしぎな"], ["for a while", "しばらく"]
     ]
   }
 };

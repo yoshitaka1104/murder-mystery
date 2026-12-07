@@ -182,7 +182,9 @@
   }
 
   /* 採点
-     犯人 60点 + 決め手の証言 最大20点 + 見つけた食いちがい 1つ5点(最大20点) − 和訳を使った回数(最大10点)
+     犯人と、決め手の証言2つ(うそ+見破る証言の組)が両方合っていたら「解決」(solved)。
+     解決したとき:犯人 60点 + 決め手の証言 最大20点 + 見つけた食いちがい 1つ5点(最大20点) − 和訳を使った回数(最大10点)
+     解決しなかったとき:犯人と決め手は0点(犯人が合っていたかどうかを点数から読みとれないようにする)
      heard は聞いた証言のキーの一覧 */
   var POINTS = { culprit: 60, clue: 5, partial: 5, penaltyMax: 10 };
   function evaluate(sc, accused, picks, heard, jaUsed) {
@@ -205,8 +207,9 @@
       evPts = n * POINTS.partial;
       evKind = n ? "partial" : "none";
     }
-    var culpritPts = correct ? POINTS.culprit : 0;
-    if (!correct) evPts = 0;
+    var solved = correct && (evKind === "pair" || evKind === "motive");
+    var culpritPts = solved ? POINTS.culprit : 0;
+    if (!solved) evPts = 0;
     // うそと、それを見破る証言の両方を聞けた食いちがい
     var has = {};
     (heard || []).forEach(function (k) { has[k] = 1; });
@@ -218,7 +221,7 @@
     var total = Math.max(0, Math.min(100, culpritPts + evPts + cluePts - penalty));
     var rank = total >= 90 ? "S" : total >= 75 ? "A" : total >= 60 ? "B" : "C";
     return {
-      correct: correct, accused: accused, picks: picks.slice(), culpritPts: culpritPts, evPts: evPts, evKind: evKind,
+      correct: correct, solved: solved, accused: accused, picks: picks.slice(), culpritPts: culpritPts, evPts: evPts, evKind: evKind,
       found: found, cluePts: cluePts, penalty: penalty, total: total, rank: rank
     };
   }
