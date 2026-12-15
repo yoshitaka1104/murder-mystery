@@ -244,7 +244,7 @@ window.SCENARIO = {
         "1000": ["Yes. Ben shouted, 'Help!' I ran to the study.", "はい。ベンが「助けて!」とさけびました。私は書斎へ走りました。"]
       },
       see: {
-        george: ["Yes, at dinner. After dinner, he went to his study. I didn't see him again before 10:00.", "はい、夕食のときに。夕食のあと、父は書斎へ行きました。10時までは、もう会っていません。"],
+        george: ["Yes. I saw him at dinner. After dinner, he went to his study. I didn't see him again before 10:00.", "はい。夕食のときに会いました。夕食のあと、父は書斎へ行きました。10時までは、もう会っていません。"],
         tom: ["Yes. After dinner, he was in the living room. At 8:30 he went to the study. Then at 9:15, I saw him in the kitchen.", "はい。夕食のあと居間にいて、8時半に書斎へ行きました。それから9時15分に、台所で見ました。"],
         lane: ["Yes. After dinner, we had coffee in the living room. Then I saw her at 10:00.", "はい。夕食のあと、居間で一緒にコーヒーを飲みました。それから10時に会いました。"],
         ben: ["Yes. At 10:00, he was shouting at the study door.", "はい。10時に、書斎のドアのところでさけんでいました。"],
@@ -299,9 +299,9 @@ window.SCENARIO = {
       },
       see: {
         george: ["Yes. At 8:30 I went to his study. We argued. But he was alive when I left at 8:45!", "ああ。8時半に書斎へ行って、言い合いをした。でも、8時45分に出たときは生きていたよ!"],
-        emma: ["At dinner, and in the living room after dinner. Then at 10:00.", "夕食のときと、夕食のあとの居間で。それから10時に。"],
-        lane: ["At dinner, and in the living room after dinner. Then at 10:00.", "夕食のときと、夕食のあとの居間で。それから10時に。"],
-        ben: ["At 10:00. He was shouting for help.", "10時に。助けを呼んでさけんでいた。"],
+        emma: ["Yes. I saw her at dinner and in the living room after dinner. Then at 10:00.", "うん。夕食のときと、夕食のあとの居間で見たよ。それから10時にも。"],
+        lane: ["Yes. I saw her at dinner and in the living room after dinner. Then at 10:00.", "うん。夕食のときと、夕食のあとの居間で見たよ。それから10時にも。"],
+        ben: ["Yes. I saw him at 10:00. He was shouting for help.", "うん。10時に見たよ。助けを呼んでさけんでいた。"],
         lucy: ["Lucy? No... I didn't see her tonight.", "ルーシー? いや…今夜は見ていないよ。"]
       },
       go: {
@@ -352,10 +352,10 @@ window.SCENARIO = {
         "1000": ["Yes. Ben shouted, 'Help!' I ran to the study. But it was too late.", "はい。ベンが「助けて!」とさけびました。書斎へ走りましたが、もう手遅れでした。"]
       },
       see: {
-        george: ["Only at dinner. I didn't see him after dinner.", "夕食のときだけです。夕食のあとは会っていません。"],
-        emma: ["Yes, in the living room after dinner. Then at 10:00.", "はい、夕食のあとの居間で。それから10時に。"],
+        george: ["Yes. I only saw him at dinner. I didn't see him after dinner.", "はい。夕食のときに会っただけです。夕食のあとは会っていません。"],
+        emma: ["Yes. I saw her in the living room after dinner. Then at 10:00.", "はい。夕食のあとの居間で会いました。それから10時にも。"],
         tom: ["Yes. At 8:30 he went to the study. He was very angry.", "はい。8時半に書斎へ行きました。とても怒っていました。"],
-        ben: ["At 10:00. He was shouting for help.", "10時に。助けを呼んでさけんでいました。"],
+        ben: ["Yes. I saw him at 10:00. He was shouting for help.", "はい。10時に見ました。助けを呼んでさけんでいました。"],
         lucy: ["No, I didn't.", "いいえ、見ていません。"]
       },
       go: {
@@ -407,7 +407,7 @@ window.SCENARIO = {
       },
       see: {
         george: ["Yes. At 9:00 I took tea to him. He drank some and said, 'Good tea, Ben.' He was writing a letter. At 10:00, I found him dead.", "はい。9時に紅茶をお持ちしました。少し飲まれて「おいしいよ、ベン」とおっしゃいました。手紙を書いておられました。10時に、亡くなっているのを見つけました。"],
-        emma: ["At dinner, and at 10:00. I heard her piano until about 9:40.", "夕食のときと、10時に。9時40分ごろまで、ピアノの音が聞こえていました。"],
+        emma: ["Yes. I saw her at dinner and at 10:00. I heard her piano until about 9:40.", "はい。夕食のときと、10時にお見かけしました。9時40分ごろまで、ピアノの音が聞こえていました。"],
         tom: ["At 8:45 he came out of the study. He was very angry. I didn't see him after that.", "8時45分に書斎から出てこられました。とても怒っていました。そのあとは見ていません。"],
         lane: ["Yes. At 9:00 she said, 'I'm going to the library.' After that, I didn't see her before 10:00.", "はい。9時に「図書室へ行きます」とおっしゃいました。そのあとは、10時まで見ていません。"],
         lucy: ["Yes. From 9:35 to 10:00, I was with Lucy in the kitchen.", "はい。9時35分から10時まで、台所でルーシーと一緒でした。"]
