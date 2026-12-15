@@ -112,7 +112,8 @@ window.SCENARIO = {
     { frame: "think", text: "do you know {person}" },
     { frame: "think", text: "do you know anything about {person}" },
     { frame: "know", text: "what do you think of {item}" },
-    { frame: "know", text: "what do you think about {item}" }
+    { frame: "know", text: "what do you think about {item}" },
+    { frame: "know", text: "what did you do with {item}", wh: true }
   ],
 
   /* 英語は正しいけれど、この館の人たちが答えられない形。to の形で聞くように案内する(回数にもまちがいにも数えない) */
@@ -129,18 +130,17 @@ window.SCENARIO = {
     { text: "did you see anything at {time}", to: "what were you doing at {time}" },
     { text: "who saw {person}", to: "did you see {person}" },
     { text: "who was with {person}", to: "did you see {person}" },
-    { text: "who was with {person} at {time}", to: "did you see {person}" },
-    { text: "did {person} see {person}", to: "did you see {person}" },
+    { text: "who was with {person} at {time}", to: "did you see {person} at {time}" },
+    { text: "did {person} see {person}", to: "did you see {person}", askThem: true },
     { text: "did you hear {person}", to: "did you hear anything at {time}" },
     { text: "did you hear {person} at {time}", to: "did you hear anything at {time}" },
     { text: "did you hear anything in {room}", to: "did you hear anything at {time}" },
     { text: "what did you hear in {room}", to: "did you hear anything at {time}" },
     { text: "did you see anything in {room}", to: "did you go to {room}" },
     { text: "who did you see in {room}", to: "did you go to {room}" },
-    { text: "did you go to {room} with {person}", to: "were you with {person} at {time}" },
-    { text: "were you in {room} with {person}", to: "were you with {person} at {time}" },
+    { text: "did you go to {room} with {person}", to: "were you with {person}" },
+    { text: "were you in {room} with {person}", to: "were you with {person}" },
     { text: "what do you know about {room}", to: "did you go to {room}" },
-    { text: "what did you do with {item}", to: "what do you know about {item}" },
     { text: "did you see {item}", to: "what do you know about {item}" },
     { text: "where is {item}", to: "what do you know about {item}" },
     { text: "where was {item}", to: "what do you know about {item}" },

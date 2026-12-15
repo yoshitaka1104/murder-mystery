@@ -11,6 +11,7 @@
     manySlots: "話題カード(Time・People・Places・Things)の数や組み合わせを見直そう。",
     generic: "その質問はこの館では使えないみたい。「Hints」で質問の形を見てみよう。",
     redirect: "英語は正しいです! この館では、こう聞くと答えてもらえます。",
+    redirectAsk: function (name) { return "英語は正しいです! " + name + " 本人に、こう聞くと答えてもらえます。"; },
     partial: function (name) { return "英語は正しいです! 「" + name + "」のカードを足すと答えてもらえます。"; }
   };
 
@@ -30,7 +31,7 @@
       };
     });
     pats.redirects = (sc.redirects || []).map(function (r) {
-      return { text: r.text, sym: r.text.split(" "), to: { sym: r.to.split(" ") } };
+      return { text: r.text, sym: r.text.split(" "), to: { sym: r.to.split(" ") }, askThem: !!r.askThem };
     });
     // 話題カードが1枚だけの形から「前置詞+話題」を省いた形(答えるには話題が足りない)
     var seen = {};
@@ -69,12 +70,13 @@
 
   /* パターンに、利用者が置いた話題カードを入れた正しい文。
      loose のときは、足りない話題を「…」にしたまま返す */
-  function fill(p, tokens, loose) {
+  function fill(p, tokens, loose, last) {
     var slots = tokens.filter(function (t) { return t.k !== "w"; });
     var ok = true;
     var words = p.sym.map(function (s) {
       if (s.charAt(0) !== "{") return s;
-      var hit = slots.filter(function (t) { return "{" + t.k + "}" === s; })[0];
+      var hits = slots.filter(function (t) { return "{" + t.k + "}" === s; });
+      var hit = last ? hits[hits.length - 1] : hits[0];
       if (!hit) { ok = false; return "…"; }
       return hit.text;
     });
@@ -97,7 +99,11 @@
       return { kind: "ok", frame: p.frame, slot: s.v, slotKind: s.k, pattern: p };
     }
     var rd = find(pats.redirects || [], sym);
-    if (rd) return { kind: "valid", reason: "redirect", hint: MSG.redirect, fix: fill(rd.to, tokens, true) };
+    if (rd) {
+      // askThem:前の人に、後ろの人のことを聞くように案内する(Did Tom see Mr. Willow? → Tom に Did you see Mr. Willow?)
+      var them = rd.askThem && tokens.filter(function (t) { return t.k === "person"; })[0];
+      return { kind: "valid", reason: "redirect", hint: them ? MSG.redirectAsk(them.text) : MSG.redirect, fix: fill(rd.to, tokens, true, rd.askThem) };
+    }
     var pt = find(pats.partials || [], sym);
     if (pt) return { kind: "valid", reason: "partial", need: pt.need, hint: MSG.partial(sc.slotNames[pt.need]), fix: fill(pt.example, tokens, true) };
 
