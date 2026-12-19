@@ -499,7 +499,7 @@
     };
     const mine = R.picks.length ? '<p>あなたが選んだ証言</p><ul class="says">' + R.picks.map(k => say(k, false)).join("") + "</ul>" : "";
     $("#r-clues").innerHTML = mine + '<p class="ja">ピンクの欄が犯人のうそ、そのほかの欄がうそを見破る証言です。うそと見破る証言の両方を聞けていたら「見つけた」になります(1つ' + E.POINTS.clue + '点)。</p><div class="clues">' + sol.clues.map((c, i) =>
-      '<div class="clue"><h4>' + esc(c.title) + (R.found[i] ? '<span class="tag found">見つけた</span>' : '<span class="tag no">見つけていない</span>') + "</h4><p>" + esc(c.text) + '</p><ul class="says">' + c.lie.map(k => say(k, true)).join("") + c.proof.map(k => say(k, false)).join("") + "</ul></div>").join("") + "</div>";
+      '<div class="clue"><h4>' + esc(c.title) + (R.found[i] ? '<span class="tag found">見つけた</span>' : '<span class="tag no">見つけていない</span>') + "</h4><p>" + esc(c.text) + '</p><ul class="says">' + c.lie.concat((c.alsoLie || []).filter(k => got.has(k))).map(k => say(k, true)).join("") + c.proof.map(k => say(k, false)).join("") + "</ul></div>").join("") + "</div>";
     $("#r-traps").innerHTML = '<div class="stack-list">' + sol.traps.map(t =>
       '<div class="clue"><h4>' + esc(t.who) + "</h4><p>" + esc(t.text) + '</p><ul class="says">' + t.keys.map(k => say(k, false)).join("") + "</ul></div>").join("") + "</div>";
     $("#r-vocab").innerHTML = sol.vocab.map(v => '<div><b lang="en">' + esc(v[0]) + "</b><span>" + esc(v[1]) + "</span></div>").join("");

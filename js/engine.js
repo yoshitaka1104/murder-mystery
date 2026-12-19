@@ -216,11 +216,11 @@
     var solved = correct && (evKind === "pair" || evKind === "motive");
     var culpritPts = solved ? POINTS.culprit : 0;
     if (!solved) evPts = 0;
-    // うそと、それを見破る証言の両方を聞けた食いちがい
+    // うそ(alsoLie もふくむ)と、それを見破る証言の両方を聞けた食いちがい
     var has = {};
     (heard || []).forEach(function (k) { has[k] = 1; });
     var found = sc.solution.clues.map(function (c) {
-      return c.lie.some(function (k) { return has[k]; }) && c.proof.some(function (k) { return has[k]; });
+      return c.lie.concat(c.alsoLie || []).some(function (k) { return has[k]; }) && c.proof.some(function (k) { return has[k]; });
     });
     var cluePts = found.filter(Boolean).length * POINTS.clue;
     var penalty = Math.min(POINTS.penaltyMax, jaUsed);

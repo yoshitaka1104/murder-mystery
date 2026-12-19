@@ -49,7 +49,7 @@
 - 質問の形は `patterns`、単語カードは `words`、話題カード(時刻・人・場所・もの)は `slots` です。
 - 英語は正しいが答えられない形と、そのときに案内する聞き方は `redirects` です。`askThem: true` をつけると、質問の前の人に、後ろの人のことを聞くように案内します(Did Tom see Mr. Willow? → Tom 本人に Did you see Mr. Willow?)。
 - When 〜? や Where was Tom? への答えは、もとの答えの Yes / No を外して使います。外すと文にならないものだけ `whAnswers` に書いてあります。
-- 決め手の判定は `evidence`、結果画面の解説は `solution` です。
+- 決め手の判定は `evidence`、結果画面の解説は `solution` です。`evidence.pairs` に組を足すときは、その組が `solution.clues` のどれか(`lie` か `alsoLie` と、`proof`)に入るようにします。入っていないと、その組で解決しても「見つけた食いちがい」に数えられません。
 - 事件ファイルの館内図は、図の中の英語を `map.labels`、「日本語訳を見る」で出る単語の訳を `map.words` に書いてあります。図そのもの(部屋の並び・家具・ドア)は `js/game.js` の `floorPlan()` で描いています。
 - 人物紹介の英語は `role` と `about`(聞き込み画面の名前の下に出る短い肩書きは `roleShort`)、日本語は `roleJa` です(事件ファイルでは、日本語は「日本語訳を見る」を押したときだけ出ます)。
 - 簡単版(A1)を作るときは、このファイルをコピーして英語と手がかりを易しくし、`index.html` で読みこむファイルを差しかえます。
