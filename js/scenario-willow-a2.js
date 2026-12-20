@@ -224,7 +224,7 @@ window.SCENARIO = {
         "900": ["I went to the music room. I started to play the piano.", "音楽室へ行きました。ピアノをひき始めました。"],
         "915": ["I went to the kitchen. I wanted some water.", "台所へ行きました。水が飲みたかったんです。"],
         "930": ["I was in the music room. I was playing the piano.", "音楽室にいました。ピアノをひいていました。"],
-        "945": ["I was in the living room. On the way, at 9:40, I saw a woman in the hall. She came out of the study and went into the library. It was dark, so I didn't see her face.", "居間にいました。行くとちゅうの9時40分に、廊下で女の人を見ました。書斎から出てきて、図書室へ入っていきました。暗かったので、顔は見えませんでした。"],
+        "945": ["I was in the living room. On the way, at 9:40, I saw someone in the hall. The person came out of the study and went into the library. It was dark, so I don't know who it was.", "居間にいました。行くとちゅうの9時40分に、廊下でだれかを見ました。その人は書斎から出てきて、図書室へ入っていきました。暗かったので、だれかはわかりませんでした。"],
         "1000": ["I was in the living room. I was reading a magazine. Then I heard Ben shout.", "居間にいました。雑誌を読んでいました。そのとき、ベンのさけび声が聞こえました。"]
       },
       with: {
@@ -598,7 +598,7 @@ window.SCENARIO = {
       ["9:20", "エマが音楽室に戻り、またピアノをひく。レーン先生がこっそり書斎へ。お金の話になる。"],
       ["9:30", "ベンが書斎の前を通り「金曜までに金を返してくれ!」を聞く。図書室にはだれもいなかった。"],
       ["9:35", "ベンが台所へ。「図書室にだれもいない」とルーシーに話す。このころ、レーン先生が紅茶に毒を入れ、手紙を持ち去る。"],
-      ["9:40", "レーン先生が書斎から図書室へ戻る。居間へ向かうエマが、暗い廊下でその姿を見る(顔は見えなかった)。"],
+      ["9:40", "レーン先生が書斎から図書室へ戻る。居間へ向かうエマが、暗い廊下でその姿を見る(だれかはわからなかった)。"],
       ["9:50", "トムがワインを持って地下室から上がり、部屋へ。"],
       ["10:00", "ベンが書斎でウィロウ氏を見つける。"]
     ],
@@ -612,8 +612,8 @@ window.SCENARIO = {
         proof: ["ben.go.library", "ben.with.930", "lucy.see.ben"]
       },
       {
-        title: "書斎から出てきた女の人",
-        text: "レーン先生は「夕食のあと書斎には行っていない」と言いました。でもエマは9時40分に、女の人が書斎から出て図書室へ入るのを見ています(顔は見えませんでした)。館にいた女の人はエマ、ルーシー、レーン先生の3人で、ルーシーは9時35分からベンと台所にいました。図書室へ入ったのはレーン先生です。「9時から10時までずっと図書室にいた」という話とも合いません。ベンも9時半に、書斎でウィロウ氏がだれかに「金曜までに金を返してくれ!」と言うのを聞いています。",
+        title: "書斎から出てきた人",
+        text: "レーン先生は「夕食のあと書斎には行っていない」と言いました。でもエマは9時40分に、だれかが書斎から出て図書室へ入るのを見ています(暗くて、だれかはわかりませんでした)。館にいた5人のうち、エマは見た本人です。トムは9時15分から9時50分まで地下室から上がってきませんでした(ルーシー)。ベンとルーシーは9時35分から10時まで台所で一緒でした。残るのはレーン先生だけです。「9時から10時までずっと図書室にいた」という話とも合いません。ベンも9時半に、書斎でウィロウ氏がだれかに「金曜までに金を返してくれ!」と言うのを聞いています。",
         lie: ["lane.go.study", "lane.see.george"],
         alsoLie: ["lane.at.930", "lane.with.930", "lane.go.library", "lane.hear.930"],
         proof: ["emma.at.945", "ben.hear.930"]
@@ -653,7 +653,7 @@ window.SCENARIO = {
       ["nephew", "おい"], ["cousin", "いとこ"], ["poison", "毒"], ["work fast", "すぐに効く"], ["alive", "生きている"], ["dead", "死んでいる"],
       ["argue (argued)", "言い争う"], ["shout", "さけぶ"], ["pay back", "(お金を)返す"], ["lawyer", "弁護士"], ["strict", "厳しい"],
       ["lazy", "なまけ者の"], ["honest", "正直な"], ["expensive", "値段が高い"], ["worried", "心配そうな"],
-      ["hall", "廊下、ホール"], ["magazine", "雑誌"], ["face", "顔"], ["empty", "からっぽの、だれもいない"],
+      ["hall", "廊下、ホール"], ["magazine", "雑誌"], ["empty", "からっぽの、だれもいない"],
       ["strange", "変な、ふしぎな"], ["for a while", "しばらく"]
     ]
   }
